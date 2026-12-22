@@ -29,3 +29,7 @@ HTML, CSS y JavaScript sin librerías externas (gráficos SVG e interacciones pr
 ---
 
 Proyecto personal de **Juan Ignacio Fernández** · Market Intelligence en medios y entretenimiento.
+
+## Datos
+
+Las tablas de cada gráfico están en la carpeta [`datos`](datos/), en CSV, con un README que explica cómo se armó la base.
