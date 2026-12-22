@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streaming en números 2026</title>
+<meta name="claude:search" content="Dashboard interactivo sobre el estado del streaming en 2026 con pestañas Series y Plataformas. Muestra la espera entre temporadas, la caída de público entre temporadas, la supervivencia de las series, los costos por episodio, la audiencia por plataforma, los ingresos, los premios Emmy, los precios y las estrategias de las plataformas. Estética de pantalla de streaming oscura con barras de reproducción. Informe de market intelligence para portfolio de data analytics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE informe serio con alma de maratón de series
+   IDEA la pantalla de una plataforma: brillo de televisor en una sala a oscuras, barras de reproducción, tarjetas de episodio
+   PICTURE el gráfico de la espera entre temporadas y el de audiencia por plataforma, grandes, bajo la pantalla
+   COLOUR noche azul de fondo, violeta de pantalla dominante, coral para caídas, turquesa para subas, ámbar para destacar
+   TYPE Unbounded para la marca, Archivo condensada para títulos, Inter para texto
+   LAYOUT pantalla con tarjetas de episodio; barra de reproducción; grilla de 2 columnas, 1 en celular */
+:root{color-scheme:dark;--bg:#0a0c16;--surf:#131628;--line:#272b47;--ink:#eef0ff;--mut:#a6abcb;--red:#ff5a73;--redk:#5a1424;--teal:#2fdcbf;--sun:#ffb547;--acc:#a48bff;--vio:#7f8cff;--pink:#ff7ad9;--paper:#eef0ff;--tink:#12142a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:radial-gradient(ellipse 90% 40% at 50% 0,rgba(164,139,255,.10),transparent 70%),var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:80%;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.tg-tot{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--red) 10%,var(--bg));margin:4px 0 14px}
+.tg-tot span{font-weight:700;color:var(--mut)}.tg-tot b{font-size:26px;font-weight:800}.tg-tot b i{font-style:normal;color:var(--mut)}.tg-tot em{font-style:normal;color:var(--red);font-weight:700}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-bottom:12px}
+.tg-i{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.tg-i.hot{border-color:color-mix(in srgb,var(--red) 55%,var(--line))}
+.tg-n{font-weight:700}.tg-x{font-size:34px;line-height:1;font-weight:800;color:var(--mut)}.tg-i.hot .tg-x{color:var(--red)}
+.tg-b{position:relative;height:8px;border-radius:5px;background:var(--line)}.tg-b i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--red)}.tg-b i.o{background:var(--mut)}
+.tg-p{font-size:13px;color:var(--mut)}.tg-p strong{color:var(--ink)}
+.sw-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(2px,calc((100% - min(440px,86%))/2)) 14px;scrollbar-width:none;outline:none}
+.sw-track::-webkit-scrollbar{display:none}
+.sw-c{flex:0 0 min(440px,86%);scroll-snap-align:center;border:1px solid var(--line);border-radius:18px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;opacity:.55;transform:scale(.97);transition:opacity .25s,transform .25s}
+.sw-c.on{opacity:1;transform:none;border-color:color-mix(in srgb,var(--cc) 60%,var(--line))}
+.sw-top{padding:20px 20px 18px;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--cc) 34%,transparent),transparent 70%),linear-gradient(160deg,color-mix(in srgb,var(--cc) 14%,var(--surf)),var(--surf));min-height:170px}
+.sw-k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--cc)}
+.sw-big{display:block;font-size:44px;line-height:1.05;font-weight:800;margin:10px 0 6px;color:var(--ink)}
+.sw-bl{margin:0;font-size:14px;color:var(--mut)}
+.sw-v{padding:16px 20px 0}.sw-bt{margin:0 0 8px;font-size:12px;color:var(--mut)}
+.sw-br{display:grid;grid-template-columns:minmax(0,1fr) 1.2fr auto;gap:10px;align-items:center;font-size:13px;margin-bottom:8px}
+.sw-br div{height:10px;border-radius:6px;background:var(--line)}.sw-br i{display:block;height:100%;border-radius:6px}
+.sw-tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}.sw-tl li{margin-bottom:8px;font-size:13px;display:flex;flex-direction:column}.sw-tl span{color:var(--mut)}
+.sw-x{padding:12px 20px 0;margin:0;font-size:14.5px;line-height:1.55}
+.sw-ej{margin:10px 0 0;padding:0 20px 20px 36px;font-size:13px;color:var(--mut)}.sw-ej li{margin-bottom:4px}
+.sw-nav{display:flex;align-items:center;justify-content:center;gap:14px}
+.sw-a{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surf);color:var(--ink);font-size:18px;cursor:pointer}
+.sw-a:hover{border-color:var(--acc)}
+.sw-dots{display:flex;gap:7px}.sw-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:var(--line);cursor:pointer}.sw-dots button.on{background:var(--acc);width:22px;border-radius:5px}
+.sw-n{font-size:13px;color:var(--mut);min-width:40px;text-align:center}
+@media(max-width:520px){.tg{grid-template-columns:1fr 1fr;gap:8px}.tg-i{padding:12px}.tg-x{font-size:28px}.tg-p{font-size:11.5px}.tg-tot b{font-size:20px}.sw-br{grid-template-columns:1fr auto;row-gap:4px}.sw-br div{grid-column:1/-1;grid-row:2}.sw-big{font-size:38px}}
+
+.pb-t{margin:4px 0 14px}
+.pb-h{display:grid;grid-template-columns:150px 1fr 1fr;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.pb-h span:first-child{grid-column:2;justify-self:start}.pb-h span:last-child{grid-column:3;justify-self:end}
+.pb-r{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:0;margin-bottom:12px}
+.pb-n{font-weight:700}
+.pb-tr{position:relative;height:30px;background:color-mix(in srgb,var(--line) 45%,transparent);border-radius:6px}
+.pb-z{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.5}
+.pb-b{position:absolute;top:5px;bottom:5px;border-radius:4px;transition:left .5s,width .5s,background .3s}
+.pb-v{position:absolute;top:50%;transform:translateY(-50%);font-size:14px;white-space:nowrap;transition:left .5s,right .5s}
+.pb-note{font-size:12px;color:var(--mut);margin:0 0 10px;min-height:1em}
+@media(max-width:520px){.pb-r{grid-template-columns:96px 1fr}.pb-h{grid-template-columns:96px 1fr 1fr}.pb-n{font-size:13px}.pb-v{font-size:12px}}
+.nt-ev{display:none}
+@media(max-width:560px){.nt-ev{display:block;margin:4px 0 12px;padding-left:20px;font-size:13px;color:var(--mut)}.nt-ev b{color:var(--ink)}}
+.tk{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:6px 20px 4px;margin:4px 0 14px;max-width:760px}
+.tk-h,.tk-r{display:grid;grid-template-columns:minmax(90px,1.2fr) 90px 100px 60px minmax(60px,1.4fr);align-items:center;gap:12px}
+.tk-h{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);padding:10px 0;border-bottom:1px dashed var(--line)}
+.tk-r{padding:11px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.tk-n{font-weight:700}.tk-r s{color:var(--mut);text-decoration-color:color-mix(in srgb,var(--red) 70%,transparent)}.tk-r b{font-weight:700}
+.tk-r em{font-style:normal;font-weight:700;font-size:13px;color:var(--mut);background:color-mix(in srgb,var(--mut) 14%,transparent);border-radius:20px;padding:2px 9px;justify-self:start}
+.tk-r em.hot{color:var(--red);background:color-mix(in srgb,var(--red) 16%,transparent)}
+.tk-bar{height:6px;border-radius:4px;background:var(--line)}.tk-bar i{display:block;height:100%;border-radius:4px;background:var(--mut)}.tk-bar i.hot{background:var(--red)}
+.tk-tot{border-bottom:0;font-size:15.5px}.tk-tot em{color:var(--red);background:color-mix(in srgb,var(--red) 16%,transparent)}
+@media(max-width:560px){.tk{padding:4px 12px}.tk-h,.tk-r{grid-template-columns:1fr 70px 76px 48px;gap:8px;font-size:13px}.tk-bar,.tk-h span:last-child{display:none}.tk-r em{font-size:12px;padding:2px 6px}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:rgba(6,7,14,.92);backdrop-filter:blur(8px);color:#fff;border-bottom:1px solid #20243d}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:10px max(5vw,16px)}
+.brand{font-family:Unbounded,Archivo,sans-serif;font-weight:800;font-size:19px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;margin-right:auto;color:#fff}
+.brand svg{width:28px;height:28px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{font:600 15px Inter,sans-serif;color:#dfe2ff;background:rgba(255,255,255,.04);border:1.5px solid #2c3152;border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.tab:hover{background:rgba(164,139,255,.1)}
+.tab[aria-selected=true]{background:var(--acc);color:var(--tink);border:1.5px solid var(--acc)}
+.tab::before{content:'▶';font-size:10px;margin-right:8px;opacity:.7}
+.tab:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+<div class="bar"><div class="wrap">
+  <div class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="4" width="24" height="16" rx="3" fill="#a48bff"/><path d="M12 8.5l6 3.5-6 3.5z" fill="#0a0c16"/><rect x="8" y="23" width="12" height="2.2" rx="1.1" fill="#eef0ff"/></svg>Streaming en números 2026</div>
+  <nav class="tabs" role="tablist" aria-label="Sección">
+    <button class="tab" role="tab" id="t-series" data-k="series" aria-controls="panel-series">Series</button>
+    <button class="tab" role="tab" id="t-plataformas" data-k="plataformas" aria-controls="panel-plataformas">Plataformas</button>
+  </nav>
+</div></div>
+
+<style>
+.hero{color:#fff;position:relative;background:radial-gradient(ellipse 70% 90% at 50% 0,rgba(127,140,255,.22),transparent 70%),radial-gradient(ellipse 50% 60% at 85% 100%,rgba(255,122,217,.12),transparent 70%),#080a14}
+.marq{border-radius:22px;padding:10px;background:linear-gradient(135deg,#2b2f55,#151830 40%,#2a1f4d);box-shadow:0 0 0 1px #343a66,0 30px 80px rgba(127,140,255,.18),0 0 60px rgba(164,139,255,.12)}
+.marq-in{background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),linear-gradient(180deg,#10132a,#0b0d1c);border-radius:14px;padding:clamp(18px,3vw,34px)}
+.hgrid{display:block;max-width:840px}
+.gl{display:flex;flex-wrap:wrap;gap:4px 18px;margin:18px 0 0;font-size:13px;color:#aab0d0}
+.gl b{color:var(--acc);font-weight:600}
+.hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:850;color:#fff}
+.hero h1::before{content:'NUEVO ANÁLISIS';display:block;font:800 12px Unbounded,Inter,sans-serif;letter-spacing:.18em;color:var(--acc);margin-bottom:12px}
+.dek{font-size:17px;margin:14px 0 0;max-width:64ch;color:#d9dcf5}
+.know{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:#e3e6ff}
+.know li{padding-left:22px;position:relative}
+.know li::before{content:'▶';position:absolute;left:0;top:2px;font-size:11px;color:var(--acc)}
+.note{font-size:13px;margin-top:14px;color:#aab0d0}
+.stubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:26px}
+.stub{background:linear-gradient(180deg,#1d2140,#161a33);color:var(--ink);border:1px solid #2e3360;border-radius:12px;padding:16px 18px 20px;position:relative;overflow:hidden}
+.stub::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:#2a2f55}
+.stub::before{content:"";position:absolute;left:0;bottom:0;height:4px;width:var(--p,62%);background:var(--acc);z-index:1;border-radius:0 2px 2px 0}
+.stub:nth-child(2)::before{--p:38%}.stub:nth-child(3)::before{--p:81%}.stub:nth-child(4)::before{--p:24%}
+.stub .l{font-size:14px;color:#aab0d0;display:flex;justify-content:space-between;gap:8px;align-items:start}
+.stub .v{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:850;font-size:clamp(26px,2.6vw,36px);line-height:1.1;margin-top:6px;color:#fff}
+.stub .v small{font-size:.5em;font-weight:700;white-space:nowrap}
+.stub .d{font-size:14px;font-weight:700;margin-top:2px}
+.stub .up{color:var(--teal)}.stub .down{color:var(--red)}.stub .neu{color:#aab0d0}
+.up{color:var(--teal)}.down{color:var(--red)}
+.q{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid #4a5084;background:transparent;color:#c9cdf0;font:700 13px Inter,sans-serif;cursor:pointer;padding:0}
+.stub .h{font-size:13px;color:#c3c7e6;margin-top:8px;border-top:1.5px dashed #343a66;padding-top:8px}
+.strip{height:34px;background:#06070e;border-block:1px solid #1d2140;position:relative}
+.strip::before{content:"";position:absolute;left:max(5vw,16px);right:max(5vw,16px);top:15px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--acc) 0 63%,#2a2f55 63%)}
+.strip::after{content:"";position:absolute;left:calc(max(5vw,16px) + (100% - 2*max(5vw,16px))*.63 - 7px);top:10px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(164,139,255,.35)}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}.marq{padding:6px}}
+</style>
+<main id="app" aria-live="polite"></main>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px 22px 18px;background:var(--surf);display:flex;flex-direction:column}
+.card.full{grid-column:1/-1}
+.card.feat{border:2px solid var(--acc);background:linear-gradient(180deg,rgba(164,139,255,.07),transparent 40%),var(--surf)}
+.card h2{font-size:clamp(24px,2.4vw,30px);font-weight:800}
+.card.feat h2{font-size:clamp(28px,3.2vw,40px);color:#ffffff}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.chip{font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--bg);border:1px solid var(--line);color:var(--mut);max-width:100%;overflow-wrap:anywhere}
+.chip.per{background:color-mix(in srgb,var(--acc) 22%,var(--surf));color:var(--ink);border-color:transparent}
+.chip.ex{background:color-mix(in srgb,var(--sun) 30%,var(--surf));color:var(--ink);border-color:transparent}
+.fn{font-size:13px;color:var(--mut);margin:0 0 12px;max-width:80ch}
+.stub .chip{display:inline-block;margin-top:6px;background:#dfe2ff;color:var(--tink)}
+.take{font-weight:600;font-size:16px;padding-top:12px;border-top:1px solid var(--line);margin:auto 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-bottom:8px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.fig{position:relative;min-height:300px;margin-bottom:14px}
+.card.full .fig{min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--surf);stroke-width:4px}
+.fig text.big{font:700 15px Inter,sans-serif;fill:var(--ink)}
+.fig text.nm{fill:var(--ink)}
+.fig text.zl{font:700 14px Inter,sans-serif}
+.fig .grid-l{stroke:var(--line);stroke-width:1}
+.tip{position:absolute;pointer-events:none;background:var(--paper);color:var(--tink);font-size:13px;padding:7px 10px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .12s;z-index:3;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.tip b{display:block}
+.rows{display:grid;gap:10px;margin-bottom:14px}
+.row{display:grid;grid-template-columns:minmax(7em,11em) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
+.track{height:22px;background:var(--line);border-radius:6px;overflow:hidden}
+.fill{height:100%;border-radius:6px;transition:width .6s ease}
+.wide .row{grid-template-columns:minmax(16em,24em) minmax(0,1fr) 6.5em}.wide .row>:last-child{text-align:right}
+@media(max-width:760px){.wide .row{grid-template-columns:minmax(0,1fr) auto}}
+.row.hov{cursor:pointer;border-radius:6px}
+.row.hov:hover,.row.hov:focus-visible{background:rgba(164,139,255,.08)}
+.tip{white-space:normal;max-width:min(340px,90%)}
+.val{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;text-align:right;min-width:4.5em}
+.fq{position:relative;margin-bottom:14px}
+.yrs{display:flex;gap:8px;margin:2px 0 14px;flex-wrap:wrap}
+.yr{min-height:44px;padding:8px 20px;border-radius:8px;border:1.5px dashed rgba(164,139,255,.5);background:transparent;color:var(--ink);font:800 18px Archivo,sans-serif;cursor:pointer}
+.yr[aria-selected=true]{background:var(--sun);border:1.5px solid var(--sun);color:var(--tink)}
+.cmp{display:grid;gap:6px;margin-bottom:18px;max-width:640px}
+.cmp-r{display:grid;grid-template-columns:3em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14px;cursor:pointer;opacity:.6;border-radius:6px;padding:2px 4px}
+.cmp-r.on{opacity:1;background:rgba(164,139,255,.08)}
+.cmp-r span{font-weight:700}.cmp-r small{color:var(--mut);white-space:nowrap}
+.cmp-t{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}
+.cmp-t i{height:14px;border-radius:2px}
+.fq-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:4px 0 16px}
+.fq-stat{border-left:5px solid var(--c);padding:4px 0 4px 14px}
+.fq-stat b{display:block;font-family:Archivo,sans-serif;font-stretch:80%;font-weight:850;font-size:clamp(34px,4.4vw,56px);line-height:1;color:var(--c)}
+.fq-stat span{display:block;font-weight:600}
+.fq-stat small{display:block;color:var(--mut);font-size:14px}
+.fq-bar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-bottom:6px;gap:2px}
+.fq-bar div{background:var(--c);color:var(--tink);font:700 13px Inter,sans-serif;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.fq-cap{font-size:13px;color:var(--mut);margin:0 0 18px}
+.lane{display:grid;grid-template-columns:12em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px dashed var(--line)}
+.lane h3{font-size:19px;color:var(--c);display:flex;flex-direction:column;gap:2px}
+.lane h3 small{font:500 13px Inter,sans-serif;color:var(--mut)}
+.tks{display:flex;flex-wrap:wrap;gap:8px}
+.tkt{display:inline-flex;flex-wrap:wrap;max-width:100%;text-align:left;align-items:center;gap:4px 8px;min-height:44px;padding:6px 14px 6px 12px;border:0;border-radius:6px;background:var(--paper);color:var(--tink);font:600 14px Inter,sans-serif;cursor:pointer;box-shadow:inset 5px 0 0 var(--c);transition:transform .15s,opacity .15s;-webkit-mask:radial-gradient(circle at 100% 50%,transparent 5px,#000 5.5px);mask:radial-gradient(circle at 100% 50%,transparent 5px,#000 5.5px)}
+.tkt em{font-style:normal;font:800 13px Archivo,sans-serif;background:var(--c);color:var(--tink);border-radius:4px;padding:1px 6px;margin-left:4px}
+.tkt span{color:#5c6085;font-weight:500;font-variant-numeric:tabular-nums}
+.fq:has(.tkt.on) .tkt{opacity:.45}
+.fq:has(.tkt.on) .tkt.on{opacity:1;transform:translateY(-3px)}
+.grid.fin{margin-top:20px}
+.pm{display:grid;grid-template-columns:minmax(0,1fr);max-width:760px;gap:18px 32px;margin:4px 0 18px}
+.pm-g h3{font-size:17px;color:var(--mut);margin-bottom:8px}
+.pm-r{display:grid;grid-template-columns:11em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px;margin:6px 0}
+.pm-t{position:relative;height:24px;background:var(--line);border-radius:6px}
+.pm-t::after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;border-left:2px solid var(--ink)}
+.pm-t i{position:absolute;top:0;bottom:0;border-radius:6px}
+.pm-t i.pos{left:50%}.pm-t i.neg{right:50%}
+.pm-r b{text-align:right;font-variant-numeric:tabular-nums}
+.au{display:grid;gap:10px;margin:6px 0 18px}
+.au-r{display:grid;grid-template-columns:3.5em minmax(0,1fr);gap:12px;align-items:center;font-weight:700}
+.au-t{display:flex;height:40px;border-radius:8px;overflow:hidden;background:var(--line)}
+.au-t i{background:var(--pink);display:flex;align-items:center;padding-left:12px}
+.au-t i b{color:var(--tink);font:800 16px Inter,sans-serif}
+.au-t em{font-style:normal;color:var(--mut);display:flex;align-items:center;padding-left:12px;font-weight:600}
+.du{display:grid;gap:10px;margin-bottom:14px}
+.du-h,.du-r{display:grid;grid-template-columns:9em minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.du-h{font-size:13px;color:var(--mut);font-weight:600}
+.du-c{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+@media(max-width:700px){.du-h{display:none}.du-r{grid-template-columns:minmax(0,1fr);gap:6px}.du-x .du-r.row{grid-template-columns:minmax(0,1fr)}.du-x .du-c{grid-template-columns:minmax(0,1fr) 3.2em}.du-x .du-c .track{grid-column:auto;grid-row:auto}}
+@media(min-width:701px){.du-lg{display:none!important}}
+.pst{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-bottom:14px}
+.pst-i{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.pst-i b{display:block;font:850 30px Archivo,sans-serif;font-stretch:80%;color:var(--acc);white-space:nowrap}
+.pst-i p{margin:4px 0 0;font-size:14px;color:#c9cdf0}
+.pst-sm{margin-top:18px}.pst-h{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}.pst-sm .pst{gap:10px;margin-bottom:4px}.pst-sm .pst-i{background:none;border:0;border-left:2px solid var(--line);border-radius:0;padding:2px 14px}.pst-sm .pst-i b{font-size:22px}.pst-sm .pst-i p{font-size:13px;margin-top:2px}
+@media(max-width:600px){.pm-r{grid-template-columns:minmax(0,1fr) 3.5em}.pm-r .pm-t{grid-column:1/-1;grid-row:2}}
+.card.concl{background:linear-gradient(135deg,rgba(255,90,115,.12),rgba(164,139,255,.08)),var(--surf);border-color:rgba(164,139,255,.4)}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:4px}
+.cl-i{border-top:3px solid var(--acc);padding-top:12px}
+.cl-i b{font:800 30px Unbounded,sans-serif;color:var(--acc);line-height:1}
+.cl-i h3{font-size:20px;margin:6px 0 6px}
+.cl-i p{margin:0;color:#d3d6f2;font-size:15px}
+.deep{display:flex;align-items:center;gap:16px;margin:48px 0 20px}
+.deep h2{font-family:Unbounded,Archivo,sans-serif;font-size:clamp(28px,3.4vw,40px);font-weight:400;letter-spacing:0;white-space:nowrap;color:var(--sun)}
+.deep::after{content:"";flex:1;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--acc) 0 30%,var(--line) 30%)}
+.deep p{margin:0;color:var(--mut);font-size:15px}
+.method{margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+.method summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--acc)}
+.srcl{margin:8px 0 14px;padding-left:18px;color:var(--mut);font-size:14px;display:grid;gap:4px}
+.srcl b{color:var(--ink);font-weight:600;margin-right:6px}
+.method p{font-size:15px;color:var(--mut);max-width:80ch}
+.stk{display:grid;gap:14px;margin-top:6px}.stk-r{display:grid;grid-template-columns:minmax(12em,17em) 1fr;gap:16px;align-items:center}
+.stk-l b{display:block;font-weight:600}.stk-l small{display:block;color:var(--mut);font-size:13px}
+.stk-b{display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--line)}
+.stk-b div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#12142a;min-width:0}
+.tblw{overflow-x:auto}.ptbl{width:100%;border-collapse:collapse;font-size:14px}
+.ptbl th{text-align:left;color:var(--acc);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line)}
+.ptbl td{vertical-align:top;padding:10px;border-bottom:1px solid var(--line);color:var(--mut)}
+.ptbl td:first-child{color:var(--ink);font-weight:700;white-space:nowrap}
+@media(max-width:760px){.stk-r{grid-template-columns:minmax(0,1fr);gap:6px}.ptbl thead{display:none}.ptbl tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.ptbl td{display:block;border:0;padding:3px 0}.ptbl td:not(:first-child)::before{content:attr(data-h) ': ';color:var(--ink)}}
+.tog{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;margin:2px 0 10px;background:var(--bg)}
+.tog button{background:none;border:0;color:#c9cdf0;font:600 13px Inter,system-ui,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
+.tog button.on{background:var(--acc);color:#12142a}.tog button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.vt{display:grid;gap:12px;margin-top:6px}.vt-r{display:grid;grid-template-columns:minmax(9em,14em) 1fr;gap:16px;align-items:center}
+.vt-r>b{font-weight:600}.vt-r>b small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.vt-t{position:relative;height:34px;border-radius:8px;overflow:hidden;background:var(--line);cursor:ew-resize;touch-action:pan-y}
+.vt-s{position:absolute;top:0;bottom:0;opacity:.9}.vt-m{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.35);transition:left .08s linear}
+.vt-k{position:relative;height:18px;font-size:12px;color:var(--mut)}.vt-k span{position:absolute;transform:translateX(-50%);white-space:nowrap}.vt-k span:first-child{transform:none}
+.vt-c input{width:100%;accent-color:var(--sun);margin:0}
+.vt-o{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:14px}
+.vt-d{font:800 18px Archivo,sans-serif;color:var(--sun);margin-right:6px}.vt-p i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+@media(max-width:700px){.vt-r{grid-template-columns:1fr;gap:6px}.vt-x>span,.vt-c>span{display:none}.vt-k span{font-size:11px}.vt-k span:nth-child(2){display:none}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.pr{display:grid;gap:16px;margin-top:4px}.pr-r{display:grid;grid-template-columns:minmax(9em,13em) 1fr 4.6em;gap:16px;align-items:center}
+.pr-r>b{font-weight:600}.pr-r>b small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.pr-b{display:grid;gap:5px}.pr-l{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.pr-l .val{text-align:right;min-width:3.6em;white-space:nowrap}
+.pr-c{font:800 17px Archivo,sans-serif;text-align:right}
+@media(max-width:700px){.pr-r{grid-template-columns:1fr auto;gap:6px 10px}.pr-b{grid-column:1/-1;grid-row:2}}
+.asof{margin-top:18px;font-size:13px;color:#aab0d0;letter-spacing:.01em}
+.dst{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:14px}
+.dst th{text-align:left;color:var(--acc);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line)}
+.dst td{vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line);color:var(--mut)}
+.dst td:first-child{color:var(--ink);font-weight:600;width:24%}
+.dst td:nth-child(3){white-space:nowrap}
+.dmn{display:block;margin-top:6px;font-size:13px;color:#9094b8}
+@media(max-width:760px){.dst thead{display:none}.dst tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.dst td{display:block;border:0;padding:2px 0;width:auto!important;white-space:normal!important}.dst td:nth-child(3)::before{content:'Período: ';color:var(--ink)}.dst td:nth-child(4)::before{content:'Tipo de dato: ';color:var(--ink)}}
+.foot{color:var(--mut);font-size:14px;padding-top:8px;text-align:center}
+.foot b{display:block;font-family:Unbounded,sans-serif;font-weight:800;font-size:34px;color:var(--acc);margin-bottom:4px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) auto}.row .track{grid-column:1/-1;grid-row:2}.lane{grid-template-columns:minmax(0,1fr)}.fq-top{grid-template-columns:minmax(0,1fr);gap:10px}.fq-stat{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.fq-stat b{grid-row:span 2;font-size:40px}.fq-bar div{font-size:12px;padding:0 6px}}
+</style>
+<style>
+.dv{display:grid;gap:8px;margin-bottom:14px}
+.dv-r{display:grid;grid-template-columns:minmax(14em,19em) minmax(0,1fr) 4.4em;gap:12px;align-items:center;font-size:15px;border-radius:6px;padding:1px 4px}
+.dv-r.hov{cursor:pointer}.dv-r.hov:hover,.dv-r.hov:focus-visible{background:rgba(164,139,255,.08)}
+.dv-t{position:relative;height:22px;background:var(--line);border-radius:6px}
+.dv-t::after{content:'';position:absolute;left:var(--z);top:-4px;bottom:-4px;border-left:2px solid var(--ink)}
+.dv-t i{position:absolute;top:0;bottom:0;border-radius:6px}
+.dv-r b{text-align:right;font-variant-numeric:tabular-nums}
+.gp-st{margin-bottom:4px}.gp-st .pst-i b{color:var(--mut)}.gp-st .pst-i.on{border-color:var(--sun)}.gp-st .pst-i.on b{color:var(--sun)}
+.gp-cap{font-size:13px;color:var(--mut);margin:0 0 18px}
+.gp-g{margin-bottom:16px}.gp-g h3{font-size:17px;color:var(--mut);margin:0 0 8px}
+.gp-g .row{grid-template-columns:minmax(14em,19em) minmax(0,1fr) 5.6em}
+.gp-t{position:relative;overflow:visible}.gp-t .fill{border-radius:6px}
+.gp-ref{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink);opacity:.7}
+.gp-k{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin:-4px 0 14px}.gp-k i{width:0;height:16px;border-left:2px dashed var(--ink)}
+.ss-w{margin-bottom:14px}
+.ss-m{font-size:14px;color:var(--mut);margin:4px 0 6px}.ss-m b{color:var(--ink)}
+.rc-g{margin-bottom:18px}.rc-g h3{font-size:17px;color:var(--mut);margin:0 0 6px}
+.rc-r{display:grid;grid-template-columns:minmax(10em,13em) minmax(0,1fr) 7em;gap:14px;align-items:end;padding:8px 0;border-top:1px dashed var(--line)}
+.rc-n b{display:block;font-weight:700}.rc-n small{display:block;color:var(--mut);font-size:12px}
+.rc-s{position:relative;height:120px;display:flex;align-items:flex-end;gap:3px;max-width:760px}
+.rc-s::before{content:'';position:absolute;left:0;right:0;bottom:var(--rp);border-top:2px dashed var(--ink);opacity:.45}
+.rc-b{flex:1 1 0;max-width:46px;min-width:4px;border-radius:3px 3px 0 0;cursor:pointer;opacity:.85}.rc-b:hover,.rc-b:focus-visible{opacity:1;outline:2px solid var(--ink);outline-offset:1px}
+.rc-v{text-align:right;line-height:1.1}.rc-v b{font:850 24px Archivo,sans-serif;font-stretch:80%}.rc-v small{display:block;font-size:12px;color:var(--mut)}
+@media(max-width:700px){.gp-st{grid-template-columns:1fr}.rc-r{grid-template-columns:minmax(0,1fr) auto}.rc-s{grid-column:1/-1;grid-row:2}}
+.tog.ssel{flex-wrap:wrap;border-radius:16px;max-width:100%}
+.ss{display:flex;align-items:stretch;gap:10px;height:330px;padding-top:8px;max-width:820px}
+.ss-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
+.ss-b{width:100%;max-width:130px;border-radius:10px 10px 3px 3px;transition:height .6s ease;min-height:4px}
+.ss-v{font:800 20px Archivo,sans-serif;font-stretch:85%;margin-bottom:6px;white-space:nowrap}
+.ss-l{display:flex;flex-direction:column;align-items:center;font-size:13px;color:var(--mut);margin-top:8px;white-space:nowrap}.ss-l b{color:var(--ink);font-size:15px}
+.ss-x{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 2px}
+.ss-x b{font:850 22px Archivo,sans-serif;font-stretch:80%}.ss-x small{font-size:12px;color:var(--mut);white-space:nowrap}
+.ss-n{font-size:15px;color:#d3d6f2;margin:14px 0 0;max-width:70ch;border-left:3px solid var(--acc);padding-left:12px}
+@media(max-width:700px){.dv-r,.gp-g .row{grid-template-columns:minmax(0,1fr) auto}.dv-r .dv-t,.gp-g .row .track{grid-column:1/-1;grid-row:2}.ss{height:260px;gap:4px}.ss-v{font-size:15px}.ss-x b{font-size:16px}.ss-x small{font-size:10px;white-space:normal;text-align:center;max-width:5.5em}}
+</style>
+<footer class="band foot"><div class="wrap"><b>Fin de temporada</b>Análisis propio con fuentes públicas · Juan Ignacio Fernández</div></footer>
+
+<script>
+{
+const C={red:'var(--red)',teal:'var(--teal)',sun:'var(--sun)',vio:'var(--vio)',pink:'var(--pink)',mut:'var(--mut)'};
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const mes=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+
+/* ===== DATOS: cada sección sin "src" se muestra como "Dato de ejemplo" ===== */
+const DATA={
+series:{
+  head:'Cada vez esperamos más. Y cada vez volvemos menos.',
+  dek:'Entre temporadas ya pasan 21 meses en promedio, casi el doble que en 2020. Al volver, la mitad de los grandes regresos pierde público, y solo la mitad de las series de streaming consigue una temporada más. Lo que decide si vuelven: que el público llegue al final y que la serie no le salga demasiado cara a la plataforma.',
+  asof:'Datos revisados al 22 de diciembre de 2026 · Fuentes y metodología al final de la página',
+  know:[],
+  kpis:[
+    {l:'Espera promedio entre temporadas · 2025',v:'21',u:'meses',d:'12 meses en 2020',s:-1,h:'Promedio de Ampere Analysis sobre 1.611 temporadas de series originales con guion de Netflix, Prime Video, Disney+, HBO Max, Hulu, Apple TV, Paramount+ y Peacock.'},
+    {l:'Wednesday · público de la temporada 2',v:'−53%',d:'252 M → 119 M de vistas',s:-1,h:'Vistas en los primeros 91 días de cada temporada, según las listas históricas de Netflix. Una vista son las horas vistas divididas por la duración de la temporada. Variación: cálculo propio.'},
+    {l:'Series de streaming renovadas · 2025',v:'49%',d:'TV abierta: 75%',s:-1,h:'Luminate: porcentaje de series existentes que consiguieron otra temporada en 2025, en las principales plataformas de suscripción de EE.UU., frente a las cadenas de TV abierta.'},
+    {l:'Costo por episodio · Stranger Things 4',v:'US$ 30',u:'M',d:'US$ 270 M por 9 episodios',s:0,h:'Estimación publicada por The Wall Street Journal (2022). Es costo de producción, sin marketing, en dólares de cada año.'}],
+  method:[
+    'Vistas de Netflix: Netflix divide las horas vistas de cada temporada por su duración. Si una persona abandona la temporada 1 a la mitad, suma media vista; por eso parte de la caída entre temporadas ya ocurre dentro de la primera. Las listas históricas usan los primeros 91 días de cada temporada; la comparación de las series que volvieron en 2025 usa los primeros 28 días. No se mezclan las dos ventanas en un mismo gráfico.',
+    'Audiencia entre temporadas: no existe una medición pública única para todas las plataformas. Netflix publica vistas; HBO, espectadores; Amazon y Disney+ casi no publican datos, así que se usan mediciones de terceros (Samba TV, Nielsen). Por eso cada serie se compara solo consigo misma.',
+    'Tiempo entre temporadas: Ampere reporta el promedio de 12 meses en 2020 y 21 en 2025 para series originales con guion en plataformas SVOD principales. Son dos puntos de comparación, no una serie anual. Las esperas de los ejemplos son cálculo propio, de estreno a estreno de temporada (días ÷ 30,44).',
+    'Costos de producción: son estimaciones publicadas por medios especializados, en dólares de cada año y sin marketing, tanto para series como para películas. Sirven para comparar órdenes de magnitud, no montos exactos.',
+    'Renovaciones: Luminate mide qué porcentaje de las series existentes consiguió otra temporada cada año. Las tasas de cancelación de las series estrenadas en 2023 son las que Luminate publicó en texto (Prime Video 14%, Netflix 19%; Disney+, Apple TV+ y Paramount+, más de 40%).',
+    'Retención: Luminate llama retención al porcentaje del público inicial que termina la temporada. Analizó series debutantes de streaming entre 2024 y el primer semestre de 2026: el promedio fue 51% en las renovadas y 44% en las canceladas. Es una asociación, no una regla: hay series canceladas con más de 50%.',
+    'Cálculos propios: variaciones porcentuales entre temporadas, meses entre estrenos y conteo de temporadas en las listas históricas.'],
+  ds:{
+    's-espera':['2020–2025 (Ampere) y regresos 2024–2026','Ampere: dato informado por la consultora. Meses de espera: cálculo propio con las fechas de estreno'],
+    's-episodios':['Primeros cinco años de cada serie (2004–2025)','Cálculo propio con episodios y fechas de Wikipedia'],
+    's-caida':['Temporadas estrenadas en 2025 (Netflix) y regresos 2024–2025 (otras plataformas)','Datos informados por Netflix, Warner Bros. Discovery y Disney; mediciones de terceros (Nielsen, Samba TV, Netflix & Chiffres). Variaciones: cálculo propio o informadas por las fuentes'],
+    's-sagas':['2020–2025','Datos informados por Netflix y Warner Bros. Discovery; mediciones de terceros (Samba TV, Nielsen). Variaciones y meses de espera: cálculo propio'],
+    's-renov':['2025 (renovaciones) y series estrenadas en 2023 (cancelaciones)','Luminate: dato informado por la consultora'],'s-retencion':['Series debutantes · 2024–1.er semestre 2026','Luminate: promedios informados por la consultora'],'s-recorte':['2002–2025','Dato informado por FX Networks Research (2002–2023) y Luminate (2024–2025)'],
+    's-costos':['1997–2023','Series: estimaciones publicadas por la prensa. Películas: costos netos auditados (Reino Unido) o informados por el estudio']},
+  secs:[
+    {id:'s-espera',q:'Las series más grandes ya tardan entre dos y cuatro años en volver',p:'Meses entre el estreno de una temporada y el de la siguiente · regresos de 2023 a 2026',t:'gap',full:1,feat:1,src:'Ampere Analysis (promedio de la industria); fechas de estreno de cada temporada (cálculo propio)',mn:'Ampere promedia temporadas originales con guion de ocho plataformas de suscripción: 12 meses en 2020 y 21 en 2025. Las barras miden de estreno a estreno; si una temporada salió en partes, se toma la primera.',d:{cap:'',st:[['12 → 21 meses','espera promedio entre temporadas, 2020 vs. 2025 (+75%), según Ampere']],ref:12,refl:'12 meses: una temporada por año, el ritmo de la TV de siempre',gc:['var(--sun)'],g:[["Las series más grandes de cada plataforma", [["Euphoria · T2 → T3", 51.1, "HBO · ene. 2022 → abr. 2026"], ["Stranger Things · T4 → T5", 42.0, "Netflix · may. 2022 → nov. 2025"], ["Squid Game · T1 → T2", 39.3, "Netflix · sep. 2021 → dic. 2024"], ["Severance · T1 → T2", 35.0, "Apple TV · feb. 2022 → ene. 2025"], ["Wednesday · T1 → T2", 32.4, "Netflix · nov. 2022 → ago. 2025"], ["Andor · T1 → T2", 31.0, "Disney+ · sep. 2022 → abr. 2025"], ["The Mandalorian · T2 → T3", 28.0, "Disney+ · oct. 2020 → mar. 2023"], ["The White Lotus · T2 → T3", 27.6, "HBO · oct. 2022 → feb. 2025"], ["The Last of Us · T1 → T2", 26.9, "HBO · ene. 2023 → abr. 2025"], ["The Rings of Power · T1 → T2", 23.9, "Prime Video · sep. 2022 → ago. 2024"], ["The Boys · T4 → T5", 21.8, "Prime Video · jun. 2024 → abr. 2026"], ["House of the Dragon · T1 → T2", 21.8, "HBO · ago. 2022 → jun. 2024"], ["The Bear · T3 → T4", 12.0, "FX/Hulu · jun. 2024 → jun. 2025 · la excepción: sigue siendo anual"]]]]},take:'El promedio de la industria ya roza los dos años, y las series más grandes de cada plataforma están muy por encima: Euphoria tardó más de cuatro años y Stranger Things, tres y medio. De las trece, solo The Bear mantiene el ritmo de una temporada por año. Ampere atribuye la demora a producciones cada vez más grandes.'},
+     {id:'s-episodios',q:'En sus primeros cinco años, Lost estrenó 103 episodios; Stranger Things, 25',p:'Dramas de una hora · episodios estrenados en los primeros cinco años desde el debut de cada serie',t:'gap',full:1,src:'Wikipedia (episodios y fechas de estreno de cada temporada); Nielsen, ranking de streaming del primer semestre de 2026 (The Pitt); cálculo propio',mn:'Solo dramas con episodios de alrededor de una hora, para comparar formatos parecidos (sin comedias de media hora). Se suman los episodios de las temporadas estrenadas dentro de los cinco años siguientes al debut. Los episodios de Stranger Things duran más que los de Lost (varios superan la hora y el final de la T4 pasa las dos horas), así que en horas la brecha es menor, aunque sigue siendo grande. Euphoria: sin los 2 especiales de 2020. Costos por episodio de Stranger Things: estimaciones publicadas (GQ y The Wall Street Journal).',d:{cap:'',suf:' episodios',st:[['20 → 8','episodios por temporada: Lost contra Stranger Things'],['US$ 6 M → 30 M','costo por episodio de Stranger Things en la T1 y en la T4'],['15 por año','episodios de The Pitt (HBO Max), que volvió al modelo de antes: una temporada cada enero. Fue la tercera serie más vista en streaming en EE.UU. en el primer semestre de 2026']],ref:0,g:[["Dramas de la TV de siempre", [["Grey’s Anatomy", 126, "ABC · temporadas 1 a 6 (2005–2009)"], ["Lost", 103, "ABC · temporadas 1 a 5 (2004–2009)"], ["The Walking Dead", 83, "AMC · temporadas 1 a 6 (2010–2015)"], ["Game of Thrones", 50, "HBO · temporadas 1 a 5 (2011–2015): cable premium, ya con 10 episodios por temporada"]]], ["Dramas de la era del streaming", [["The Crown", 40, "Netflix · temporadas 1 a 4 (2016–2020)"], ["The Boys", 32, "Prime Video · temporadas 1 a 4 (2019–2024)"], ["Stranger Things", 25, "Netflix · temporadas 1 a 3 (2016–2019); la 4 llegó casi seis años después del estreno"], ["The Mandalorian", 24, "Disney+ · temporadas 1 a 3 (2019–2023)"], ["Bridgerton", 24, "Netflix · temporadas 1 a 3 (2020–2024)"], ["Euphoria", 16, "HBO · temporadas 1 y 2 (2019–2022), sin contar 2 especiales"]]]]},take:'Uno pensaría que hacer menos episodios ayuda a que las temporadas lleguen antes. Pasó lo contrario: hay menos episodios, cada uno cuesta más y tardan más en llegar. En cinco años, Lost o Grey’s Anatomy dieron más de 100 episodios; Stranger Things, The Mandalorian y Bridgerton, unos 25.'},
+     {id:'s-caida',q:'Casi todas las series vuelven con menos público',p:'Netflix · 10 de las series en inglés que volvieron en 2025 · variación de vistas en los primeros 28 días frente a la temporada anterior',t:'div',full:1,src:'Netflix & Chiffres, publicado por What’s on Netflix, con datos del Top 10 semanal de Netflix; Warner Bros. Discovery, Samba TV y Nielsen (otras plataformas)',mn:'Netflix es la única plataforma que publica la audiencia de todas sus series con la misma medición, por eso el análisis completo es de Netflix: de 17 series en inglés que volvieron en 2025, 16 perdieron público. Se muestran 10 de las más conocidas. Las otras plataformas publican mediciones distintas y solo para algunas series, así que van como ejemplos aparte. Se excluyen las series con datos incompletos en el Top 10.',d:{r:[["Stranger Things · T5", 2.25, "La única que creció: su temporada final"], ["Ginny & Georgia · T3", -5], ["The Diplomat · T3", -6.3, "Renovada para una cuarta temporada"], ["Emily in Paris · T5", -20.5, "Variación aproximada"], ["Black Mirror · T7", -21.4, "Antología: cada episodio es una historia distinta"], ["You · T5", -32.1, "Temporada final"], ["Nobody Wants This · T2", -40.1], ["Wednesday · T2", -42.6, "En 91 días la caída es de 53%"], ["The Night Agent · T2", -44.7], ["The Witcher · T4", -52, "Cambio de protagonista: Liam Hemsworth reemplazó a Henry Cavill"]],st:[['16 de 17','series en inglés de Netflix que volvieron en 2025 perdieron público'],['−22% · −50% · −20%','House of the Dragon (HBO), The Rings of Power (Prime Video) y The Mandalorian (Disney+) en el estreno de su nueva temporada'],['+57%','The White Lotus (HBO): una de las pocas que volvió con más público']]},take:'En Netflix, volver con menos público es casi la regla: 16 de 17 series perdieron audiencia y la única que creció fue el final de Stranger Things. En las otras plataformas también caen los grandes regresos, aunque hay excepciones, sobre todo en HBO. Parte de la caída es metodológica: quien abandona la primera temporada a la mitad ya resta antes de que llegue la segunda.'},
+     {id:'s-sagas',q:'Ni los gigantes se salvan',p:'Las series más grandes de cuatro plataformas · audiencia de una temporada frente a la siguiente, cada una con su propia medición',t:'seas',full:1,src:'Netflix (listas históricas, vistas en 91 días); Warner Bros. Discovery (espectadores del estreno); Samba TV (hogares, The Rings of Power); Nielsen (minutos vistos, The Mandalorian)',mn:'Cada plataforma publica una medición distinta, así que cada serie se compara solo consigo misma y las cifras de series distintas no son comparables. House of the Dragon: espectadores en EE.UU. la noche del estreno, sumando HBO y streaming. The Rings of Power: hogares de EE.UU. que vieron el primer episodio en sus primeros 3 (T1) y 4 (T2) días, según Samba TV, porque Amazon no publicó datos comparables. The Mandalorian: minutos vistos en EE.UU. la semana del estreno, según Nielsen, que no midió la temporada 1; el episodio de estreno de la T3 duraba menos que el de la T2.',d:{mx:265.2,s:[
+      {n:'Squid Game',pl:'Netflix',m:'vistas en los primeros 91 días, en el mundo',c:'var(--red)',t:[['T1','sep. 2021',265.2],['T2','dic. 2024',192.6],['T3','jun. 2025',145.8]],w:['39 meses','6 meses'],x:'La serie más vista de la historia de Netflix perdió 45% de su público en dos temporadas. Y entre la 2 y la 3 hubo solo seis meses: esperar poco tampoco alcanzó.'},
+      {n:'House of the Dragon',pl:'HBO',m:'espectadores del primer episodio la noche del estreno, en EE.UU.',c:'var(--vio)',mx:10,dec:1,t:[['T1','ago. 2022',9.99],['T2','jun. 2024',7.8]],w:['22 meses'],x:'El estreno más visto de una serie nueva en la historia de HBO volvió con 22% menos de público la primera noche.'},
+      {n:'The Rings of Power',pl:'Prime Video',m:'hogares que vieron el primer episodio en sus primeros días, en EE.UU. (Samba TV)',c:'var(--sun)',mx:1.8,dec:2,t:[['T1','sep. 2022',1.8],['T2','ago. 2024',0.902]],w:['24 meses'],x:'La serie más cara de la historia perdió la mitad de los hogares en el estreno de su segunda temporada.'},
+      {n:'Wednesday',pl:'Netflix',m:'vistas en los primeros 91 días, en el mundo',c:'var(--pink)',mx:265.2,t:[['T1','nov. 2022',252.1],['T2','ago. 2025',119.3]],w:['32 meses'],x:'La segunda temporada más vista de Netflix en inglés… y aun así perdió más de la mitad del público de la primera.'},
+      {n:'The Mandalorian',pl:'Disney+',m:'minutos vistos la semana del estreno de temporada, en EE.UU. (Nielsen)',c:'var(--teal)',mx:1030,dec:0,u:' M min',t:[['T2','oct. 2020',1030],['T3','mar. 2023',823]],w:['28 meses'],x:'La serie insignia de Disney+ volvió con 20% menos minutos vistos en la semana del estreno.'}]},
+      take:'Cinco de los regresos más esperados, de cuatro plataformas, perdieron entre 20% y 53% de su público. Y no es solo cuestión de espera: Squid Game volvió en seis meses y también cayó.'},
+    {id:'s-costos',q:'Una temporada ya cuesta como una película taquillera',p:'Presupuesto de producción · US$ millones de cada año · cada temporada junto a una película de costo casi idéntico',t:'gap',full:1,src:'Series: The Hollywood Reporter, The Wall Street Journal y Variety (estimaciones). Películas: estados contables auditados en el Reino Unido, recopilados en la lista de películas más caras de Wikipedia; Titanic, presupuesto del estudio',mn:'Ninguna plataforma publica oficialmente el costo de sus series: son estimaciones de medios de referencia; la de The Rings of Power surge de documentos del gobierno de Nueva Zelanda, donde se filmó. Los costos de las películas de Star Wars y Jurassic World son netos auditados, después del reintegro fiscal del Reino Unido. Valores en dólares de cada año, sin marketing.',d:{cap:'',st:[['×5','creció el costo por episodio de Stranger Things entre la T1 y la T4 (de US$ 6 M a 30 M)'],['×2,5','el de Game of Thrones entre la T1 y la T8 (de US$ 6 M a 15 M)']],ref:0,pre:'US$ ',suf:' M',g:[["≈ US$ 450 M", [["The Rings of Power · T1 (serie, 2022)", 465, "Prime Video · 8 episodios · sin contar US$ 250 M de derechos · cifra que surge de documentos del gobierno de Nueva Zelanda", "var(--sun)"], ["Jurassic World: Fallen Kingdom (película, 2018)", 431.6, "Costo neto auditado, según estados contables presentados en el Reino Unido", "var(--mut)"]]], ["US$ 300 M", [["Citadel · T1 (serie, 2023)", 300, "Prime Video · 6 episodios · The Hollywood Reporter", "var(--sun)"], ["Star Wars: The Last Jedi (película, 2017)", 300, "Costo neto auditado, según estados contables presentados en el Reino Unido", "var(--mut)"]]], ["≈ US$ 270 M", [["Stranger Things · T4 (serie, 2022)", 270, "Netflix · 9 episodios · The Wall Street Journal", "var(--sun)"], ["Solo: A Star Wars Story (película, 2018)", 270.8, "Costo neto auditado, según estados contables presentados en el Reino Unido", "var(--mut)"]]], ["US$ 200 M", [["House of the Dragon · T1 (serie, 2022)", 200, "HBO · 10 episodios de unos US$ 20 M · Variety", "var(--sun)"], ["Titanic (película, 1997)", 200, "Presupuesto informado por el estudio", "var(--mut)"]]]]},take:'Una temporada de Stranger Things costó lo mismo que Solo: A Star Wars Story, y una de Citadel, lo mismo que Star Wars: The Last Jedi. The Rings of Power superó a Jurassic World: Fallen Kingdom. Con esos presupuestos, cada renovación es una decisión del tamaño de una película de franquicia.'},
+     {id:'s-renov',q:'En streaming, volver es casi una moneda al aire',p:'% de series existentes que consiguieron otra temporada en 2025 · plataformas de suscripción y TV abierta de EE.UU.',t:'bst',full:1,src:'Luminate, The Show Must Go Off (2026) y How Streaming Series Cancellations Have Changed Post-Peak TV (2025), citados por MediaPost y Gizmodo',mn:'Luminate solo publicó en texto las tasas de renovación de 2025 de estas plataformas; el resto aparece en gráficos que no se pueden leer. Disney corresponde a la compañía (Disney+ y sus otros servicios), según la cita de Gizmodo. Las tasas de cancelación son de las series estrenadas en 2023.',d:{c:C.vio,u:{suf:'%',dec:0},r:[['TV abierta de EE.UU.',75,'Las cadenas gratuitas: ABC, CBS, NBC, Fox y The CW, las de series como Grey’s Anatomy o Abbott Elementary · 68% en 2024'],['Hulu',54,'Plataforma de Disney en EE.UU.'],['Netflix',51,'El que más renovó entre 2022 y 2025, pese a su fama'],['Paramount+',50,'50% de sus series consiguió otra temporada en 2025'],['Streaming (promedio)',49,'47% en 2024'],['Disney',31,'Disney+ y sus otros servicios · 33% en 2024']],st:[['14%','de las series de Prime Video estrenadas en 2023 fueron canceladas: la tasa más baja'],['19%','en Netflix, la segunda más baja'],['Más de 40%','en Disney+, Apple TV+ y Paramount+']]},take:'Las cadenas de TV abierta de EE.UU. (ABC, CBS, NBC, Fox) renuevan tres de cada cuatro series; las plataformas, una de cada dos. Netflix tiene fama de cancelar todo, pero está entre las que más renuevan: las que más cortaron fueron Disney+, Apple TV+ y Paramount+, con más del 40% de sus series de 2023 canceladas.'},
+     {id:'s-retencion',q:'Para volver, la mitad del público tiene que llegar al final',p:'De cada 100 personas que empiezan una serie nueva, cuántas ven el último episodio',t:'dots',src:'Luminate, TV Renewals & Cancellations (2026), citado por Señal News y TV Technology',mn:'Promedios de series debutantes de streaming entre 2024 y el primer semestre de 2026. Luminate llama a esto retención y lo identifica como el mejor predictor de renovación, pero no es un umbral fijo.',d:{r:[['Series renovadas',51,'var(--teal)'],['Series canceladas',44,'var(--red)']]},take:'Que mucha gente empiece una serie no alcanza: la plataforma mira cuántos la terminan. Igual no es una regla fija: Wonder Man llegó a 52 de 100 y Disney la canceló.'},
+     {id:'s-recorte',q:'Después del pico de 2022 se hacen menos series, y en 2025 el recorte siguió',p:'EE.UU. · variación de los estrenos de TV producidos en EE.UU. · 2025 vs. 2024',t:'div',src:'Luminate, 2025 Year-End Film & TV Report, citado por Señal News; FX Networks Research (2002–2023)',mn:'Luminate cuenta estrenos de TV producidos en EE.UU. (temporadas y series nuevas); en las plataformas, solo originales. FX cuenta series originales con guion para adultos y dejó de publicarlo después de 2023; las dos fuentes no se suman.',d:{r:[["TV producida en EE.UU. (total)", -11], ["HBO Max", -50, "Recortó a la mitad sus estrenos originales"], ["TV abierta", -21], ["Cable", -10], ["Plataformas (total)", -8], ["Netflix", -6]],st:[['182 → 600','series con guion en EE.UU. entre 2002 y el pico de 2022 (FX)'],['516','en 2023: la primera gran caída (−14%)']]},take:'El boom del streaming triplicó la cantidad de series en veinte años. Desde 2022 el número baja todos los años, y en 2025 el recorte fue general: HBO Max estrenó la mitad de originales que en 2024.'},
+     {id:'s-fin',fin:1,full:1,q:'Lo que dicen los números',t:'concl',src:'Síntesis propia',d:{it:[['Esperar ya es lo normal','El promedio entre temporadas pasó de 12 a 21 meses, y las series más grandes tardan entre dos y cuatro años. Solo excepciones como The Bear siguen volviendo cada año.'],['Menos episodios, más caros y más lejos','Los dramas de streaming estrenan menos de la mitad de episodios por temporada que los de antes, cada uno cuesta más y tardan más en volver. The Pitt, que volvió al ritmo de una temporada por año, es una de las más vistas.'],['Volver no está garantizado','La mitad de los grandes regresos perdió público y solo la mitad de las series de streaming consigue otra temporada. La clave es que el público llegue al final.'],['Una temporada cuesta como una película','Una temporada de Stranger Things costó lo mismo que Solo: A Star Wars Story, y una de Citadel lo mismo que Star Wars: The Last Jedi. Con esos presupuestos, cada renovación es una apuesta del tamaño de una película de franquicia.']]}}
+  ]},
+plataformas:{
+  head:'La guerra del streaming ya tiene ganador. Los demás juegan con las reglas de la TV.',
+  dek:'Netflix gana más plata que todos sus rivales juntos. El resto llegó a ganar plata subiendo precios, sumando publicidad, comprando deportes en vivo y fusionándose. El prestigio, en cambio, se lo reparten otros: HBO y Apple.',
+  asof:'Datos revisados al 22 de diciembre de 2026 · Finanzas: último año completo publicado (2025) · Fuentes y metodología al final de la página',
+  know:[],
+  kpis:[
+    {l:'Ganancia operativa de Netflix · 2025',v:'US$ 13,3',u:'mil M',d:'×4,5 Disney+, HBO Max y Paramount+ juntas',s:1,h:'Netflix informó una ganancia operativa de US$ 13.300 M en 2025, con un margen de 29,5%. Disney+ y Hulu, HBO Max y Paramount+ sumaron unos US$ 2.900 M en sus negocios de streaming. Las definiciones de ganancia no son iguales: ver metodología.'},
+    {l:'Siete plataformas sin anuncios · EE.UU., por mes',v:'US$ 125',d:'US$ 72 a mediados de 2020 (+74%)',s:-1,h:'Suma del plan sin anuncios de Netflix, Hulu, HBO Max, Paramount+, Disney+, Peacock y Apple TV. Precios de lista en EE.UU. Cálculo propio con precios publicados por The Motley Fool (agosto de 2026).'},
+    {l:'Gasto del streaming en derechos deportivos · 2026',v:'US$ 14,2',u:'mil M',d:'Amazon pone el 27%',s:0,h:'Estimación de Ampere Analysis con los contratos firmados hasta fines de 2025. Es una proyección, no un dato informado por las empresas.'},
+    {l:'Emmys ganados en 2026 · Apple TV',v:'28',d:'HBO Max 19 · Netflix 16',s:0,h:'Estatuillas ganadas en los Primetime y Creative Arts Emmys 2026, por plataforma. Fuente: Television Academy, recopilado por What’s on Netflix.'}],
+  method:[
+    'Ganancias: cada empresa informa su negocio de streaming con una medida distinta. Netflix: ganancia operativa de toda la compañía. Disney: ganancia operativa del segmento (año fiscal de octubre a septiembre; en 2023 el segmento incluía ESPN+). Warner Bros. Discovery: EBITDA ajustado del segmento. Paramount: OIBDA ajustado del segmento. Peacock: EBITDA ajustado. Por eso el gráfico sirve para ver la dirección de cada una, no para hacer un ranking exacto. Amazon y Apple no informan resultados de su streaming.',
+    'Dos valores de 2025 son aproximados: el de Paramount+ es el informado por la prensa, y el de Peacock es un cálculo propio a partir de lo que dijo Comcast (las pérdidas mejoraron más de US$ 700 M contra 2024, que había cerrado cerca de US$ 1.800 M abajo).',
+    'Precios: planes mensuales sin anuncios en EE.UU., según The Motley Fool (mediados de 2020 y agosto de 2026). Para Disney+ se usa el precio de lanzamiento (US$ 6,99, noviembre de 2019). Valores nominales, sin ajustar por inflación.',
+    'Deportes: costo anual promedio de cada contrato, dividiendo el valor total por los años. Son montos publicados por la prensa o por las ligas; las empresas no suelen confirmarlos. Se excluyen los contratos compartidos con canales de TV (por ejemplo, la NBA en NBC y Peacock).',
+    'Rotación (churn): estimaciones de Antenna para EE.UU. a partir de datos de pagos de consumidores. Es la medida que usa la industria, pero no es un dato informado por las plataformas.',
+    'Premios: nominaciones a los Primetime Emmy por plataforma según la Television Academy, recopiladas por Gold Derby, TheWrap y Variety. HBO incluye HBO Max.',
+    'Cálculos propios: variaciones porcentuales, sumas y promedios anuales.'],
+  ds:{
+    'p-plata':['2023 y 2025 (años completos)','Dato informado por las empresas; dos valores aproximados'],
+    'p-netflix':['Fines de 2019 a fines de 2025','Dato informado por Netflix'],
+    'p-precios':['Mediados de 2020 y agosto de 2026','Precios de lista publicados; cálculo propio'],
+    'p-deportes':['Contratos vigentes en 2026','Montos publicados por la prensa; cálculo propio (promedio anual)'],
+    'p-emmy':['Emmy 2018–2026','Dato observado (Television Academy)'],
+    'p-churn':['Mayo y octubre de 2026; año 2025','Estimación de Antenna (datos de pagos)'],
+    'p-apuestas':['2024–2027','Anuncios de las empresas y datos publicados por la prensa']},
+  secs:[
+    {id:'p-plata',q:'Netflix gana el doble que en 2023; los demás recién dejaron de perder',p:'Cuánto ganó o perdió cada una con el streaming · US$ miles de millones · tocá el año para comparar',t:'pbar',full:1,feat:1,src:'Balances anuales de Netflix, Disney, Warner Bros. Discovery, Paramount y Comcast; LBB Online (Paramount 2025)',mn:'Cada empresa mide la ganancia distinto (ver metodología). Amazon y Apple no publican resultados de su streaming.',d:{a:'2023',b:'2025',r:[
+      ['Netflix',6.95,13.3,'Ganancia operativa de la compañía · margen de 29,5% en 2025'],
+      ['Disney+ y Hulu',-2.5,1.33,'Año fiscal oct.–sep. · 2023: segmento de streaming con ESPN+'],
+      ['HBO Max (WBD)',0.10,1.37,'EBITDA ajustado del segmento de streaming'],
+      ['Paramount+',-1.66,0.23,'2025: dato informado por la prensa',1],
+      ['Peacock',-2.75,-1.1,'2025: cálculo propio a partir de lo informado por Comcast',1]],
+      st:[['3 de 5','perdían plata con el streaming en 2023: juntas, unos US$ 6.900 M'],['×4,5','gana Netflix lo que Disney+, HBO Max y Paramount+ juntas en 2025'],['44 M','suscriptores tenía Peacock a fines de 2025: creció 22% en un año y todavía pierde plata']]},
+      take:'En 2023, tres de las cinco grandes perdían plata con el streaming. En 2025 todas mejoraron, pero en escalas muy distintas: Netflix ganó US$ 13.300 M y el resto, juntas, unos US$ 2.900 M. Peacock es la única que sigue en rojo.'},
+    {id:'p-netflix',q:'Cobrar por la cuenta compartida destrabó a Netflix: 71 M de suscriptores más en dos años',p:'Netflix · suscriptores pagos en el mundo, al cierre de cada trimestre · millones',t:'ntl',full:1,src:'Cartas trimestrales de Netflix a sus accionistas',mn:'Netflix dejó de informar suscriptores cada trimestre en 2025. El punto de fines de 2025 es su último dato publicado (“más de 325 M”), por eso va punteado.',d:{
+      x:['T4 19','T1 20','T2 20','T3 20','T4 20','T1 21','T2 21','T3 21','T4 21','T1 22','T2 22','T3 22','T4 22','T1 23','T2 23','T3 23','T4 23','T1 24','T2 24','T3 24','T4 24','T4 25'],
+      v:[167.09,182.86,192.95,195.15,203.66,207.64,209.18,213.56,221.84,221.64,220.67,223.09,230.75,232.5,238.39,247.15,260.28,269.6,277.65,282.72,301.63,325],
+      ev:[[4,'Pandemia','+37 M en 2020'],[10,'Primera caída','−1,2 M en el semestre'],[12,'Plan con anuncios','noviembre de 2022'],[14,'Cobra por compartir','mayo de 2023 en EE.UU.'],[21,'Deja de informar','último dato: más de 325 M']],
+      st:[['+8,9 M','sumó Netflix en todo 2022, su peor año en una década'],['+71 M','entre fines de 2022 y fines de 2024, después de cobrar por las cuentas compartidas'],['41,3 M','sumó en 2024: su récord, por encima del año de la pandemia']]},
+      take:'La línea cuenta la historia sola: el salto de la pandemia, un 2022 plano en el que llegó a perder suscriptores, y la subida más empinada de su historia cuando empezó a cobrar por compartir la cuenta. En 2025, en su mejor momento, dejó de publicar el número.'},
+    {id:'p-precios',q:'Ver sin anuncios cuesta 74% más que en 2020',p:'EE.UU. · plan mensual sin anuncios · cuántas veces se multiplicó el precio entre mediados de 2020 y agosto de 2026',t:'tags',full:1,src:'The Motley Fool (precios de mediados de 2020 y agosto de 2026); Digiday (lanzamiento de Disney+); cálculo propio',mn:'Disney+: precio de lanzamiento (noviembre de 2019). HBO Max se lanzó en mayo de 2020 y Paramount+ (antes CBS All Access) en marzo de 2021. Valores nominales, sin ajustar por inflación.',d:{tot:['Las siete juntas',71.93,125.43],r:[['Apple TV',4.99,14.99],['Disney+',6.99,18.99],['Peacock',9.99,19.99],['Hulu',11.99,18.99],['Netflix',12.99,19.99],['Paramount+',9.99,13.99],['HBO Max',14.99,18.49]],
+      st:[['US$ 8,99','Netflix con anuncios, contra US$ 19,99 sin anuncios'],['US$ 4,99','cobra Prime Video por sacar los anuncios, que desde 2024 vienen por defecto']]},
+      take:'Las que más subieron son las que entraron más baratas: Apple TV triplicó su precio y Disney+ casi lo triplica. El precio bajo era para ganar suscriptores; ahora la puerta de entrada barata es el plan con publicidad, y ver sin anuncios pasó a ser el producto premium.'},
+    {id:'p-churn',q:'Cada mes se va 1 de cada 20 suscriptores. En Netflix, 1 de cada 50',p:'EE.UU. · % de suscriptores que cancelaron en el mes · mayo de 2026',t:'gap',full:1,src:'Antenna (rotación de mayo de 2026, publicada por MediaPost y Fortune; informes anual 2025 y de otoño 2026)',mn:'Rotación mensual: cancelaciones del mes divididas por los suscriptores a fin del mes anterior, según Antenna, que estima con datos de pagos de consumidores en EE.UU. No incluye Prime Video ni YouTube.',d:{pre:'',suf:'%',dec:0,ref:4.6,refl:'Promedio ponderado de 2025: 4,6%',cap:'',gc:['var(--teal)','var(--sun)','var(--red)'],g:[
+      ['La que menos pierde',[['Netflix',2,'Lleva 12 meses seguidos en 2%']]],
+      ['En el medio',[['Disney+',3,'Mayo de 2026'],['Hulu',4,'Mayo de 2026'],['Paramount+',5,'Mayo de 2026'],['Apple TV',5,'Mayo de 2026'],['HBO Max',5,'Mayo de 2026']]],
+      ['La que más pierde',[['Peacock',7,'Mayo de 2026']]]],
+      st:[['4,3%','rotación promedio en octubre de 2026: la más baja en tres años'],['31%','de los que cancelan una plataforma se suscriben a otra en menos de 30 días'],['7%','creció la cantidad de suscripciones en 2025, contra 12% en 2024: el primer año de un dígito']]},
+      take:'Perder suscriptores ya no es el gran problema: la rotación está en su nivel más bajo en tres años y muchos de los que se van vuelven o se pasan a otra. Lo que preocupa ahora es lo contrario: cuesta sumar gente nueva. En septiembre y octubre de 2026, las altas de Netflix cayeron 27% contra el año anterior.'},
+    {id:'p-deportes',q:'El deporte en vivo es la nueva serie cara: Amazon paga US$ 1.800 M por año por la NBA',p:'Contratos de deportes en vivo de las plataformas en EE.UU. · costo promedio por año · US$ millones',t:'gap',full:1,src:'Ampere Analysis (gasto total 2026); Sports Media Watch, Front Office Sports, Fortune y TheWrap (montos de cada contrato); cálculo propio',mn:'Promedio anual: valor total del contrato dividido por sus años. Montos informados por la prensa o por las ligas.',d:{pre:'US$ ',suf:' M',ref:0,cap:'',gc:['var(--sun)','var(--pink)','var(--teal)','var(--red)','var(--mut)'],g:[
+      ['Amazon (Prime Video)',[['NBA',1800,'11 temporadas, de 2025-26 a 2035-36'],['NFL · Thursday Night Football',1000,'Exclusivo desde 2022, hasta 2033']]],
+      ['YouTube',[['NFL Sunday Ticket',2000,'Paquete de partidos de los domingos, desde 2023']]],
+      ['Paramount+',[['UFC',1100,'US$ 7.700 M por 7 años, desde 2026']]],
+      ['Netflix',[['WWE Raw',500,'US$ 5.000 M por 10 años, desde enero de 2025'],['NFL · partidos de Navidad',150,'Monto informado por la prensa']]],
+      ['Apple TV',[['MLS (fútbol)',250,'US$ 2.500 M por 10 años, desde 2023'],['Fórmula 1',140,'US$ 700 M por 5 años, desde 2026']]]],
+      st:[['US$ 14,2 mil M','gastará el streaming en derechos deportivos en 2026 (Ampere, estimación)'],['27%','de ese total lo pone Amazon, que superó a DAZN como el que más gasta'],['×4','lo que Amazon paga por año por la NBA, contra lo que costó la primera temporada de The Rings of Power (US$ 465 M)']]},
+      take:'El deporte en vivo hace lo que una serie ya no garantiza: que la gente vuelva cada semana, vea en directo y no pueda saltear la publicidad. Por eso las plataformas pagan por las ligas lo mismo que la TV, y en el caso de Amazon, más que por su serie más cara.'},
+    {id:'p-emmy',q:'HBO y Netflix se pelean las nominaciones; Apple ya les gana en estatuillas',p:'Nominaciones a los Primetime Emmy por plataforma · 2018–2026',t:'lst',full:1,src:'Television Academy, recopilado por Gold Derby, TheWrap, Variety y The Playlist; What’s on Netflix (Emmys ganados en 2026)',mn:'HBO incluye HBO Max. Apple TV+ se lanzó en noviembre de 2019; su primer año con nominaciones es 2020.',d:{x:['2018','2019','2020','2021','2022','2023','2024','2025','2026'],eq:1,u:{dec:0},s:[
+      {n:'HBO / HBO Max',c:'var(--vio)',v:[108,137,107,130,140,127,91,142,122]},
+      {n:'Netflix',c:'var(--red)',v:[112,117,160,129,105,103,107,120,111]},
+      {n:'Apple TV',c:'var(--sun)',gap:1,v:[null,null,18,35,51,50,70,81,87]}],
+      st:[['18 → 87','nominaciones de Apple TV entre 2020 y 2026: récord propio por segundo año seguido'],['28','Emmys ganó Apple TV en 2026, más que HBO Max (19) y Netflix (16)'],['16','Emmys ganados por Netflix en 2026: su peor año en una década']]},
+      take:'HBO lideró las nominaciones en seis de los últimos nueve años; Netflix, en tres (2018, 2020 y 2024). La novedad es Apple: sin publicar cuántos suscriptores tiene, pasó de 18 a 87 nominaciones y en 2026 fue la plataforma que más Emmys ganó.'},
+    {id:'p-apuestas',q:'Las cinco apuestas que cambian el negocio',p:'Deslizá las tarjetas · movimientos de las plataformas, 2024–2027',t:'swipe',full:1,src:'Anuncios de las empresas; AP, Bloomberg, NPR, Front Office Sports, The Hollywood Reporter, Deadline, Boxoffice Pro y TheWrap',mn:'Montos informados en el momento de cada anuncio. Las recaudaciones en cines son estimaciones publicadas por la prensa.',d:{c:[
+      {k:'Deportes en vivo',c:'var(--sun)',big:'5',bl:'partidos de la NFL transmite Netflix en 2026, incluido el primero en Australia',bars:[['Navidad 2024',2],['Navidad 2025',3],['2026',5]],bu:' partidos',x:'Netflix, que durante años dijo que no le interesaban los deportes, ahora compra eventos puntuales: partidos de Navidad, peleas de boxeo, WWE. No paga temporadas enteras: paga noches que todos quieren ver en vivo.',ej:['Amazon y Peacock: NBA desde 2025–26','Paramount+: UFC por US$ 7.700 M']},
+      {k:'Volver al cine',c:'var(--pink)',big:'49 días',bl:'de exclusividad en salas para Narnia, de Greta Gerwig: el primer estreno amplio de Netflix (febrero de 2027)',bars:[['KPop Demon Hunters',19],['Final de Stranger Things (punto medio)',27.5]],bd:1,bu:' M',bp:'US$ ',bt:'Recaudación en dos días en cines · US$ millones',x:'La plataforma que esquivaba los cines empezó a usarlos como evento y vidriera: funciones especiales para títulos que ya estaban en la app, y ahora un estreno con ventana exclusiva.',ej:['KPop Demon Hunters: cerca de US$ 19 M en dos días (agosto de 2025)','Final de Stranger Things en unas 600 salas: US$ 25–30 M']},
+      {k:'Publicidad',c:'var(--teal)',big:'US$ 2.700 M',bl:'espera facturar Netflix por publicidad en 2026',bars:[['Con anuncios',8.99],['Sin anuncios',19.99]],bu:'',bp:'US$ ',bt:'Netflix en EE.UU. · precio mensual',x:'El plan con anuncios pasó a ser la puerta de entrada: es más barato para el usuario y le deja a la plataforma una segunda fuente de ingresos, como en la TV.',ej:['Prime Video trae anuncios por defecto','Ver sin anuncios ahora es el plan premium']},
+      {k:'Fusiones y paquetes',c:'var(--vio)',big:'203 M',bl:'suscriptores suman Paramount+ y HBO Max, que desde octubre de 2026 tienen el mismo dueño',tl:[['Ago. 2025','Skydance compra Paramount'],['Dic. 2025','Netflix acuerda comprar Warner Bros.'],['Feb. 2026','Paramount ofrece US$ 111.000 M y Netflix se retira'],['Oct. 2026','Se cierra la fusión: nace Skydance']],x:'Los que no alcanzan a Netflix se juntan. Netflix estuvo a punto de comprar HBO Max y se bajó porque, a ese precio, “ya no es atractivo”. A cambio cobró US$ 2.800 M de compensación.',ej:['Paquete Disney+, Hulu y HBO Max: rivales que se venden juntos']},
+      {k:'Menos transparencia',c:'var(--mut)',big:'2025',bl:'año en que Netflix dejó de informar sus suscriptores cada trimestre',tl:[['2025','Netflix deja de publicar suscriptores por trimestre'],['Después','Disney y Warner Bros. Discovery hacen lo mismo']],x:'Durante una década, el número de suscriptores fue la medida del éxito. Ahora las empresas prefieren que se las mire por ingresos, ganancias y tiempo de visionado.',ej:['Último dato de Netflix: más de 325 M a fines de 2025']}]},
+      take:'Deportes en vivo, cine como evento, publicidad, fusiones y paquetes: el streaming está reconstruyendo, una por una, las piezas de la TV de siempre. La diferencia es que ahora todo pasa por una app.'},
+    {id:'p-fin',fin:1,full:1,q:'Lo que dicen los números',t:'concl',src:'Síntesis propia',d:{it:[
+      ['Netflix ganó; los demás se juntan','Gana más de cuatro veces lo que Disney+, HBO Max y Paramount+ juntas. Para acercarse, HBO Max y Paramount+ ya tienen el mismo dueño.'],
+      ['Cobran más y la gente se queda','Las siete grandes sin anuncios cuestan 74% más que en 2020, y la rotación igual está en su nivel más bajo en tres años. El desafío ahora es sumar gente nueva.'],
+      ['El deporte es la nueva serie cara','Las plataformas pagan por las ligas lo mismo que la TV: es lo que hace volver cada semana y ver en directo.'],
+      ['El prestigio se reparte distinto','HBO lidera las nominaciones y Apple, la más nueva de las tres, ganó más Emmys que nadie en 2026.']]}}
+  ]}
+};
+
+
+/* ===== utilidades ===== */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=(v,d=0,mn=d)=>v.toLocaleString('es-AR',{minimumFractionDigits:mn,maximumFractionDigits:d});
+const F=(v,u={})=>(u.pre||'')+num(v,u.dec??0,u.min??u.dec??0)+(u.suf||'');
+const nice=r=>{const p=10**Math.floor(Math.log10(r)),m=r/p;return(m<=1?1:m<=2?2:m<=5?5:10)*p};
+const svgNS='http://www.w3.org/2000/svg';
+let uid=0;
+const obs=[];
+
+function figure(el,h){
+  const f=document.createElement('div');f.className='fig';if(h)f.style.minHeight=h+'px';
+  const s=document.createElementNS(svgNS,'svg');const tip=document.createElement('div');tip.className='tip';
+  f.append(s,tip);el.append(f);return{f,s,tip};
+}
+function showTip(f,tip,x,y,html){tip.innerHTML=html;tip.style.opacity=1;const W=f.clientWidth,tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(x-tw/2,0),W-tw)+'px';tip.style.top=Math.max(y-tip.offsetHeight-12,0)+'px'}
+function watch(f,draw){const ro=new ResizeObserver(draw);ro.observe(f);obs.push(ro)}
+
+function legend(el,items){el.insertAdjacentHTML('beforeend','<div class="legend">'+items.map(([n,c,dash])=>`<span><i style="background:${dash?'transparent':c};${dash?'border:2px dashed '+c:''}"></i>${esc(n)}</span>`).join('')+'</div>')}
+
+/* línea */
+function line(el,d){
+  const k=++uid;
+  if((d.s.length>1||d.ref)&&!d.nolg)legend(el,d.s.map((o,i)=>[o.n,o.c||(i?C.mut:C.red)]).concat(d.s[0].pr?[['Proyección',d.s[0].c||C.red,1]]:[]).concat(d.ref?[[d.ref.n,C.mut,1]]:[]));
+  const{f,s,tip}=figure(el);
+  const draw=()=>{const W=f.clientWidth,H=f.clientHeight;if(!W)return;const sm=W<520;
+    const m={l:sm?40:52,r:sm?14:24,t:30,b:30},n=d.x.length;
+    const all=d.s.flatMap(o=>o.v).filter(v=>v!=null).concat(d.ref?[d.ref.v]:[]),mx=d.fix||Math.max(...all),st=nice(mx/4),top=Math.ceil(mx*1.04/st)*st;
+    const X=i=>m.l+i*(W-m.l-m.r)/(n-1),Y=v=>m.t+(H-m.t-m.b)*(1-v/top);
+    let g=`<defs><linearGradient id="ga${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d.s[0].c||C.red}" stop-opacity=".3"/><stop offset="1" stop-color="${d.s[0].c||C.red}" stop-opacity="0"/></linearGradient></defs>`;
+    for(let v=0;v<=top+1e-9;v+=st)g+=`<line class="grid-l" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${esc(num(v,st<1?1:0))}</text>`;
+    d.x.forEach((x,i)=>{if(sm&&n>8&&i%2&&i!==n-1)return;g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${esc(sm&&x.length===4?"'"+x.slice(2):x)}</text>`});
+    if(d.ref)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(d.ref.v)}" y2="${Y(d.ref.v)}" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+    d.s.slice().reverse().forEach((o,j)=>{const i0=d.s.length-1-j,c=o.c||(i0?C.mut:C.red),pr=o.pr||0,na=n-pr,pt=(v,i)=>X(i)+','+Y(v),p=o.gap?o.v.slice(0,na).map((v,i)=>v==null?'':((i===0||o.v[i-1]==null)?'M':'L')+pt(v,i)).join(''):'M'+o.v.slice(0,na).map((v,i)=>v==null?null:pt(v,i)).filter(Boolean).join('L');
+      if(i0===0&&!d.s[0].pr&&!o.gap&&!d.eq)g+=`<path d="${p}L${X(na-1)},${Y(0)}L${X(0)},${Y(0)}Z" fill="url(#ga${k})"/>`;
+      if(i0===0&&d.s[0].pr)g+=`<path d="${p}L${X(na-1)},${Y(0)}L${X(0)},${Y(0)}Z" fill="url(#ga${k})"/>`;
+      g+=`<path d="${p}" fill="none" stroke="${c}" stroke-width="${i0&&!d.eq?2:3.5}" stroke-linejoin="round" stroke-linecap="round"/>`;
+      if(pr)g+=`<path d="M${o.v.slice(na-1).map((v,i)=>v==null?null:pt(v,i+na-1)).filter(Boolean).join('L')}" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="7 6"/>`;
+      if(i0===0||d.eq){g+=o.v.map((v,i)=>v==null?'':`<circle cx="${X(i)}" cy="${Y(v)}" r="${i>=na-1?6:3.5}" fill="${i===na-1?c:'var(--surf)'}" stroke="${c}" stroke-width="2"${i>=na?' stroke-dasharray="3 2"':''}/>`).join('');
+        const lv=o.v[n-1];if(lv==null){const l2=o.v[na-1];g+=`<text class="big" x="${X(na-1)}" y="${Y(l2)-14}" text-anchor="end">${esc(F(l2,{...d.u,suf:sm?'':d.u.suf}))}</text>`}else g+=`<text class="big" x="${X(n-1)}" y="${d.eq&&i0>0?Y(lv)+26:Y(lv)-14}" text-anchor="end">${esc(F(lv,{...d.u,suf:sm?'':d.u.suf})+(pr?(o.prl||' (proy.)'):''))}</text>`;
+        if(pr&&!sm&&lv!=null){const lv2=o.v[na-1];g+=`<text class="big" x="${X(na-1)}" y="${Y(lv2)+26}" text-anchor="middle">${esc(F(lv2,{...d.u,suf:''}))}</text>`}}});
+    g+=`<line id="hv${k}" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)" stroke-opacity=".25" stroke-width="1" style="display:none"/>`;
+    s.innerHTML=g;
+    s.onpointermove=e=>{const r=s.getBoundingClientRect(),x=e.clientX-r.left,i=Math.max(0,Math.min(n-1,Math.round((x-m.l)/((W-m.l-m.r)/(n-1)))));
+      const hv=s.querySelector('#hv'+k);hv.setAttribute('x1',X(i));hv.setAttribute('x2',X(i));hv.style.display='';
+      showTip(f,tip,X(i),Y(Math.max(...d.s.map(o=>o.v[i]??0))),'<b>'+esc(d.x[i]+(d.s[0].pr&&i>=n-d.s[0].pr?' (proyección)':''))+'</b>'+d.s.filter(o=>o.v[i]!=null).map(o=>esc((d.s.length>1?o.n+': ':'')+F(o.v[i],d.u))+(o.tp&&o.tp[i]?'<br><small style="opacity:.8">'+esc(o.tp[i])+'</small>':'')).join('<br>'))};
+    s.onpointerleave=()=>{tip.style.opacity=0;const hv=s.querySelector('#hv'+k);if(hv)hv.style.display='none'};
+  };watch(f,draw);el._redraw=draw;
+}
+
+/* columnas */
+function cols(el,d){
+  const c=d.c||C.red;if(d.dim)legend(el,[[d.dl||'Años de pandemia (cines cerrados gran parte del año)','color-mix(in srgb,'+c+' 30%,var(--bg))']]);
+  const{f,s,tip}=figure(el);
+  const draw=()=>{const W=f.clientWidth,H=f.clientHeight;if(!W)return;const sm=W<520,n=d.v.length;
+    const m={l:sm?36:48,r:8,t:26,b:30},mx=Math.max(...d.v),st=nice(mx/4),top=Math.ceil(mx*1.08/st)*st;
+    const bw=(W-m.l-m.r)/n,Y=v=>m.t+(H-m.t-m.b)*(1-v/top);let g='';
+    for(let v=0;v<=top+1e-9;v+=st)g+=`<line class="grid-l" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${esc(num(v))}</text>`;
+    d.v.forEach((v,i)=>{const x=m.l+i*bw+bw*.16,w=bw*.68,dim=d.dim&&d.dim.includes(i),last=i===n-1;
+      g+=`<rect x="${x}" y="${Y(v)}" width="${w}" height="${Y(0)-Y(v)}" rx="4" fill="${dim?'color-mix(in srgb,'+c+' 30%,var(--bg))':c}" opacity="${last||dim?1:.78}"/>`;
+      if(!sm||last)g+=`<text x="${x+w/2}" y="${Y(v)-7}" text-anchor="middle" class="${last?'big':''}">${esc(num(v,d.u.dec))}</text>`;
+      if(!(sm&&n>8&&i%2&&i!==n-1))g+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle">${esc(sm?"'"+d.x[i].slice(2):d.x[i])}</text>`});
+    s.innerHTML=g;
+    s.onpointermove=e=>{const r=s.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r.left-m.l)/bw)));showTip(f,tip,m.l+i*bw+bw/2,Y(d.v[i]),'<b>'+esc(d.x[i])+'</b>'+esc(F(d.v[i],d.u)))};
+    s.onpointerleave=()=>tip.style.opacity=0;
+  };watch(f,draw);
+}
+
+/* barras horizontales (HTML) */
+function bars(el,d){
+  const mx=Math.max(...d.r.map(r=>r[1])),c=d.c||C.red,f=document.createElement('div');f.className='fq';
+  f.innerHTML='<div class="rows">'+d.r.map((r,i)=>`<div class="row${r[2]?' hov':''}" data-i="${i}" ${r[2]?'tabindex="0"':''}><span>${esc(r[0])}</span><div class="track"><div class="fill" style="width:${r[1]/mx*100}%;background:${/^Resto/.test(r[0])?'var(--mut)':c};opacity:${i===0?1:/^Resto/.test(r[0])?.35:.55}"></div></div><span class="val">${esc(F(r[1],d.u))}</span></div>`).join('')+'</div><div class="tip"></div>';
+  el.append(f);const tip=f.querySelector('.tip');
+  const show=e=>{const row=e.target.closest('.row.hov');if(!row){tip.style.opacity=0;return}const r=d.r[+row.dataset.i],b=row.getBoundingClientRect(),R=f.getBoundingClientRect();
+    showTip(f,tip,b.left-R.left+b.width/2,b.top-R.top,'<b>'+esc(r[0])+'</b>'+r[2].split(' · ').map(esc).join('<br>'))};
+  f.addEventListener('pointerover',show);f.addEventListener('focusin',show);f.addEventListener('click',show);
+  f.addEventListener('pointerleave',()=>tip.style.opacity=0);
+}
+
+/* franquicias vs originales: filtro por año + carriles con entradas */
+function franq(el,d){
+  const ys=Object.keys(d.y).sort();
+  const wrap=document.createElement('div');wrap.className='fq';
+  const cnt=(m,i)=>m.filter(x=>x[2]===i).length;
+  wrap.innerHTML='<div class="yrs" role="tablist" aria-label="Año de estreno">'+ys.slice().reverse().map(y=>`<button class="yr" role="tab" data-y="${y}">${y}</button>`).join('')+'</div>'
+   +'<div class="cmp">'+ys.map(y=>`<div class="cmp-r" data-y="${y}"><span>${y}</span><div class="cmp-t">${[0,1,2].flatMap(i=>d.y[y].filter(x=>x[2]===i).map(()=>`<i style="background:${d.c[i][1]}"></i>`)).join('')}</div><small>${cnt(d.y[y],2)} ${cnt(d.y[y],2)===1?'original':'originales'}</small></div>`).join('')+'</div>'
+   +'<div class="fqb"></div><div class="tip"></div>';
+  el.append(wrap);const body=wrap.querySelector('.fqb'),tip=wrap.querySelector('.tip');
+  const draw=y=>{const ms=d.y[y],tot=ms.reduce((a,m)=>a+m[1],0);
+    const g=d.c.map((c,i)=>{const L=ms.map((m,r)=>({m,r})).filter(o=>o.m[2]===i);return{n:c[0],c:c[1],L,sum:L.reduce((a,o)=>a+o.m[1],0)}});
+    body.innerHTML='<div class="fq-top">'+g.map(x=>`<div class="fq-stat" style="--c:${x.c}"><b>${x.L.length}<small style="display:inline;font-size:.4em;color:var(--mut)"> de ${ms.length}</small></b><span>${esc(x.n)}</span><small>${esc(num(x.sum/tot*100,0)+'% de la recaudación del top 20')}</small></div>`).join('')+'</div>'
+     +'<div class="fq-bar">'+g.filter(x=>x.sum).map(x=>`<div style="--c:${x.c};width:${x.sum/tot*100}%">${esc(num(x.sum/tot*100,0)+'%')}</div>`).join('')+'</div><p class="fq-cap">'+esc('Cómo se reparte la recaudación del top 20 de '+y+' (US$ '+num(tot/1000,1)+' mil M)')+'</p>'
+     +g.map(x=>`<div class="lane" style="--c:${x.c}"><h3>${esc(x.n)}<small>${x.L.length} ${x.L.length===1?'película':'películas'}</small></h3><div class="tks">${x.L.map(o=>`<button class="tkt" style="--c:${x.c}" data-r="${o.r}"><em>#${o.r+1}</em>${esc(o.m[0])}<span>US$ ${esc(num(o.m[1],0))} M</span></button>`).join('')}</div></div>`).join('');
+    wrap.querySelectorAll('.yr').forEach(b=>b.setAttribute('aria-selected',b.dataset.y===y));
+    wrap.querySelectorAll('.cmp-r').forEach(r=>r.classList.toggle('on',r.dataset.y===y));
+    wrap.dataset.y=y;tip.style.opacity=0};
+  const show=b=>{const m=d.y[wrap.dataset.y][+b.dataset.r],br=b.getBoundingClientRect(),R=wrap.getBoundingClientRect();
+    wrap.querySelectorAll('.tkt').forEach(t=>t.classList.toggle('on',t===b));
+    showTip(wrap,tip,br.left-R.left+br.width/2,br.top-R.top,'<b>'+esc('#'+(+b.dataset.r+1)+' '+m[0])+'</b>'+esc(m[2]===2?'Historia original':'Basada en: '+m[3]))};
+  const hide=()=>{tip.style.opacity=0;wrap.querySelectorAll('.tkt').forEach(t=>t.classList.remove('on'))};
+  wrap.addEventListener('click',e=>{const y=e.target.closest('.yr,.cmp-r');if(y){draw(y.dataset.y);return}const b=e.target.closest('.tkt');if(b)show(b)});
+  wrap.addEventListener('pointerover',e=>{const b=e.target.closest('.tkt');if(b)show(b)});
+  wrap.addEventListener('focusin',e=>{const b=e.target.closest('.tkt');if(b)show(b)});
+  wrap.addEventListener('pointerleave',hide);
+  draw(d.sel||ys[ys.length-1]);
+}
+
+/* pesas antes → después */
+function dumb(el,d){
+  legend(el,d.lg||[[d.a,C.mut],[d.b,C.red]]);
+  const{f,s,tip}=figure(el,d.r.length*48+30);
+  const draw=()=>{const W=f.clientWidth;if(!W)return;const sm=W<520,m={l:sm?(d.pp?122:78):(d.pp?150:100),r:sm?(d.pp?70:52):(d.pp?110:70)},mx=Math.max(...d.r.flatMap(r=>[r[1],r[2]]));
+    const X=v=>m.l+(W-m.l-m.r)*v/(mx*(d.xm||1.05)),gc=ch=>Math.abs(ch)<1e-9&&d.us!=null?'var(--mut)':(d.us!=null&&(d.bad?ch<0:ch>0))?'var(--teal)':'var(--red)';let g='';
+    d.r.forEach((r,i)=>{const y=22+i*48,ch=d.pp?r[2]-r[1]:(r[2]-r[1])/r[1]*100,dv=v=>(d.pre||'')+num(v,d.dec||0)+(d.us||'');
+      g+=`<text x="0" y="${y+5}" class="big">${esc(r[0])}</text><line x1="${X(r[2])}" x2="${X(r[1])}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/>`;
+      g+=`<circle cx="${X(r[1])}" cy="${y}" r="8" fill="var(--mut)"/><circle cx="${X(r[2])}" cy="${y}" r="9" fill="${gc(ch)}"/>`;
+      if(!sm){const L=r[2]<r[1];g+=`<text x="${X(r[1])+(L?14:-14)}" y="${y+5}" text-anchor="${L?'start':'end'}">${esc(dv(r[1]))}</text><text x="${X(r[2])+(L?-14:14)}" y="${y+5}" text-anchor="${L?'end':'start'}">${esc(dv(r[2]))}</text>`}
+      g+=`<text x="${W}" y="${y+5}" text-anchor="end" class="big" style="fill:${gc(ch)}">${esc((ch>0?'+':ch<0?'−':'')+num(Math.abs(ch),d.pp?1:0)+(d.pp?' pts':'%'))}</text>`});
+    s.innerHTML=g;
+    s.onpointermove=e=>{const r=s.getBoundingClientRect(),i=Math.max(0,Math.min(d.r.length-1,Math.round((e.clientY-r.top-22)/48))),row=d.r[i];showTip(f,tip,X(row[1]),22+i*48-6,'<b>'+esc(row[0])+'</b>'+esc(d.a+': '+(d.pre||'')+num(row[1],d.us!=null?(d.dec||1):0)+(d.us??' M'))+'<br>'+esc((row[3]||d.b)+': '+(d.pre||'')+num(row[2],d.us!=null?(d.dec||1):0)+(d.us??' M')))};
+    s.onpointerleave=()=>tip.style.opacity=0;
+  };watch(f,draw);
+  if(d.st)el.insertAdjacentHTML('beforeend','<div class="pst" style="margin-top:4px">'+d.st.map(x=>`<div class="pst-i"><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')+'</div>');
+}
+
+/* dispersión presupuesto vs taquilla */
+function scatter(el,d){
+  legend(el,d.gs.map(g=>[g[0],g[1]]).concat([[d.bel||'Referencia: '+num(d.be,1)+'× el presupuesto',C.mut,1]]));
+  const{f,s,tip}=figure(el,470);
+  const draw=()=>{const W=f.clientWidth,H=f.clientHeight;if(!W)return;const sm=W<520,m={l:sm?44:60,r:16,t:16,b:44};
+    const mx=Math.max(...d.pts.map(p=>p.x))*1.1,my=Math.max(...d.pts.map(p=>p.y))*1.08,sx=nice(mx/4),sy=nice(my/4);
+    const X=v=>m.l+(W-m.l-m.r)*v/mx,Y=v=>m.t+(H-m.t-m.b)*(1-v/my);let g='';
+    for(let v=0;v<=my;v+=sy)g+=`<line class="grid-l" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${esc(num(v))}</text>`;
+    for(let v=0;v<=mx;v+=sx)g+=`<text x="${X(v)}" y="${H-24}" text-anchor="middle">${esc(num(v))}</text>`;
+    g+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle">Presupuesto (US$ M)</text><text x="${m.l+4}" y="${m.t+12}">Taquilla (US$ M)</text>`;
+    const ex=Math.min(mx,my/d.be);g+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(ex)}" y2="${Y(ex*d.be)}" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+    d.pts.forEach(p=>{g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${sm?7:9}" fill="${d.gs[p.g][1]}" fill-opacity=".92" stroke="var(--surf)" stroke-width="2"/>`});
+    if(!sm){const box=[];d.pts.slice().sort((a,b)=>b.y-a.y).forEach(p=>{const px=X(p.x),py=Y(p.y),w=p.n.length*7.2+6,rt=px+14+w>W-m.r;let lx=rt?px-14-w:px+14,ly=py,k=0;
+      const hit=()=>box.some(b=>lx<b.x+b.w&&lx+w>b.x&&Math.abs(ly-b.y)<16);
+      while(hit()&&k<12){k++;ly=py+(k%2?1:-1)*Math.ceil(k/2)*16}
+      box.push({x:lx,y:ly,w});
+      if(Math.abs(ly-py)>2)g+=`<line x1="${rt?lx+w:lx}" y1="${ly}" x2="${rt?px-9:px+9}" y2="${py}" stroke="var(--mut)" stroke-width="1"/>`;
+      g+=`<text class="nm" x="${lx}" y="${ly+4}">${esc(p.n)}</text>`})}
+    s.innerHTML=g;
+    s.onpointermove=e=>{const r=s.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=900;d.pts.forEach(p=>{const dd=(X(p.x)-x)**2+(Y(p.y)-y)**2;if(dd<bd){bd=dd;b=p}});
+      if(b)showTip(f,tip,X(b.x),Y(b.y),'<b>'+esc(b.n)+'</b>'+esc('Presupuesto: US$ '+num(b.x)+' M')+'<br>'+esc('Taquilla: US$ '+num(b.y)+' M ('+num(b.y/b.x,1)+'×)'));else tip.style.opacity=0};
+    s.onpointerleave=()=>tip.style.opacity=0;
+  };watch(f,draw);
+}
+
+/* cuadrantes presupuesto vs taquilla */
+function quad(el,d){
+  const zi=p=>(p[1]<=d.qx?0:1)+(p[2]>=d.qy?0:2);
+  legend(el,d.z.map((z,i)=>[z[0]+' ('+d.pts.filter(p=>zi(p)===i).length+')',z[1]]));
+  const{f,s,tip}=figure(el,480);
+  const draw=()=>{const W=f.clientWidth,H=f.clientHeight;if(!W)return;const sm=W<520,m={l:sm?44:60,r:16,t:30,b:44};
+    const mx=440,my=2200,sx=100,sy=500,X=v=>m.l+(W-m.l-m.r)*v/mx,Y=v=>m.t+(H-m.t-m.b)*(1-v/my);let g='';
+    const zr=[[0,d.qy,d.qx,my],[d.qx,d.qy,mx,my],[0,0,d.qx,d.qy],[d.qx,0,mx,d.qy]];
+    zr.forEach((r,i)=>{g+=`<rect x="${X(r[0])}" y="${Y(r[3])}" width="${X(r[2])-X(r[0])}" height="${Y(r[1])-Y(r[3])}" fill="${d.z[i][1]}" fill-opacity=".09"/>`;
+      const right=i%2===1,top=i<2;g+=`<text class="zl" x="${right?X(r[2])-10:X(r[0])+10}" y="${top?Y(r[3])+20:Y(r[1])-10}" text-anchor="${right?'end':'start'}" style="fill:${d.z[i][1]}">${esc(d.z[i][0])}</text>`});
+    for(let v=0;v<=my;v+=sy)g+=`<text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${esc(num(v))}</text>`;
+    for(let v=0;v<=mx;v+=sx)g+=`<text x="${X(v)}" y="${H-24}" text-anchor="middle">${esc(num(v))}</text>`;
+    g+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle">Presupuesto (US$ M)</text><text x="${m.l}" y="14">Taquilla mundial (US$ M)</text>`;
+    g+=`<line x1="${X(d.qx)}" x2="${X(d.qx)}" y1="${Y(my)}" y2="${Y(0)}" stroke="var(--mut)" stroke-dasharray="5 5"/><line x1="${X(0)}" x2="${X(mx)}" y1="${Y(d.qy)}" y2="${Y(d.qy)}" stroke="var(--mut)" stroke-dasharray="5 5"/>`;
+    d.pts.forEach(p=>{g+=`<circle cx="${X(p[1])}" cy="${Y(p[2])}" r="${sm?7:10}" fill="${d.z[zi(p)][1]}" stroke="var(--surf)" stroke-width="2"/>`});
+    if(!sm){const box=[];d.pts.filter(p=>!d.lab||d.lab.includes(p[0])).sort((a,b)=>b[2]-a[2]).forEach(p=>{const px=X(p[1]),py=Y(p[2]),w=p[0].length*7.2+6,rt=px+14+w>W-m.r;let lx=rt?px-14-w:px+14,ly=py,k=0;
+      const hit=()=>box.some(b=>lx<b.x+b.w&&lx+w>b.x&&Math.abs(ly-b.y)<16);
+      while(hit()&&k<12){k++;ly=py+(k%2?1:-1)*Math.ceil(k/2)*16}
+      box.push({x:lx,y:ly,w});
+      if(Math.abs(ly-py)>2)g+=`<line x1="${rt?lx+w:lx}" y1="${ly}" x2="${rt?px-9:px+9}" y2="${py}" stroke="var(--mut)" stroke-width="1"/>`;
+      g+=`<text class="nm" x="${lx}" y="${ly+4}">${esc(p[0])}</text>`})}
+    s.innerHTML=g;
+    s.onpointermove=e=>{const r=s.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=900;d.pts.forEach(p=>{const dd=(X(p[1])-x)**2+(Y(p[2])-y)**2;if(dd<bd){bd=dd;b=p}});
+      if(b)showTip(f,tip,X(b[1]),Y(b[2]),'<b>'+esc(b[0])+'</b>'+esc(d.z[zi(b)][0])+'<br>'+esc('Presupuesto: US$ '+num(b[1])+' M')+'<br>'+esc('Taquilla: US$ '+num(b[2])+' M ('+num(b[2]/b[1],1)+'× el presupuesto)'));else tip.style.opacity=0};
+    s.onpointerleave=()=>tip.style.opacity=0;
+  };watch(f,draw);
+}
+
+function concl(el,d){el.insertAdjacentHTML('beforeend','<div class="cl">'+d.it.map((x,i)=>`<div class="cl-i"><b>${i+1}</b><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('')+'</div>')}
+function prem(el,d){
+  const mx=Math.max(...d.cmp.flatMap(g=>g[1].map(r=>Math.abs(r[1]))));
+  el.insertAdjacentHTML('beforeend','<div class="pm">'+d.cmp.map(g=>`<div class="pm-g">${g[0]?'<h3>'+esc(g[0])+'</h3>':''}${g[1].map((r,i)=>`<div class="pm-r"><span>${esc(r[0])}</span><div class="pm-t"><i class="${r[1]<0?'neg':'pos'}" style="width:${Math.abs(r[1])/mx*50}%;background:${i?'var(--sun)':'var(--mut)'}"></i></div><b class="${r[1]<0?'down':'up'}">${esc((r[1]>0?'+':'−')+Math.abs(r[1])+'%')}</b></div>`).join('')}</div>`).join('')+'</div><div class="pst">'+d.st.map(x=>`<div class="pst-i"><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')+'</div>');
+}
+function aud(el,d){
+  el.insertAdjacentHTML('beforeend','<div class="legend"><span><i style="background:var(--pink)"></i>Generación Z</span><span><i style="background:var(--line)"></i>Resto del público</span></div><div class="au">'+d.bars.map(b=>`<div class="au-r"><span>${esc(b[0])}</span><div class="au-t"><i style="width:${b[1]}%"><b>${esc(b[1]+'%')}</b></i><em>${esc((100-b[1])+'%')}</em></div></div>`).join('')+'</div><div class="pst">'+d.st.map(x=>`<div class="pst-i"><b style="color:var(--pink)">${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')+'</div>');
+}
+function ltog(el,d){const A=d.s[0],B=d.s[1],n=A.v.length,cur={...A,v:A.v.slice()};
+  const dd={...d,s:[cur],fix:Math.max(...A.v.filter(v=>v!=null),...B.v.filter(v=>v!=null))};
+  const bar=document.createElement('div');bar.className='tog';bar.setAttribute('role','group');
+  bar.innerHTML=[A,B].map((o,i)=>`<button type="button" class="${i?'':'on'}" data-i="${i}" aria-pressed="${!i}">${esc(o.btn||o.n)}</button>`).join('');el.append(bar);
+  line(el,dd);const draw=el._redraw;let st=0,raf=0;
+  bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i===st)return;st=i;
+    bar.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+    const T=i?B:A,from=cur.v.slice(),to=T.v,t0=performance.now();cur.c=T.c||C.red;if(to[n-1]==null)cur.v[n-1]=null;cancelAnimationFrame(raf);
+    const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const step=t=>{const p=red?1:Math.min(1,(t-t0)/650),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;for(let j=0;j<n-1;j++)cur.v[j]=from[j]+(to[j]-from[j])*e;if(p===1)cur.v[n-1]=to[n-1];draw();if(p<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}}
+function lsel(el,d){const all=d.s.slice(),dd={...d,s:all.slice(),fix:Math.max(...all.flatMap(o=>o.v).filter(v=>v!=null)),nolg:1,eq:1};
+  const opts=[['Los dos',null]].concat(all.map((o,i)=>[o.n,i]));
+  const bar=document.createElement('div');bar.className='tog';bar.setAttribute('role','group');
+  bar.innerHTML=opts.map((o,k)=>`<button type="button" class="${k?'':'on'}" data-k="${k}" aria-pressed="${!k}">${o[1]!=null?'<i style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:'+all[o[1]].c+'"></i>':''}${esc(o[0])}</button>`).join('');el.append(bar);
+  line(el,dd);const draw=el._redraw;
+  bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;bar.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+    dd.s.splice(0,dd.s.length,...(opts[k][1]==null?all:[all[opts[k][1]]]));draw()};
+  if(d.st)el.insertAdjacentHTML('beforeend','<div class="pst" style="margin-top:6px">'+d.st.map(x=>`<div class="pst-i"><b style="color:${x[2]||'var(--sun)'};white-space:normal">${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')+'</div>')}
+function lsw(el,d){let k=0;const V=d.views,dd={...d,s:V[0].s,u:V[0].u,nolg:1};
+  const bar=document.createElement('div');bar.className='tog';bar.setAttribute('role','group');
+  bar.innerHTML=V.map((v,i)=>`<button type="button" class="${i?'':'on'}" data-i="${i}" aria-pressed="${!i}">${esc(v.btn)}</button>`).join('');el.append(bar);
+  const lg=document.createElement('div');el.append(lg);const leg=()=>{lg.innerHTML='';legend(lg,V[k].s.map(o=>[o.n,o.c]))};leg();
+  line(el,dd);const draw=el._redraw;
+  bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;k=+b.dataset.i;bar.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});dd.s=V[k].s;dd.u=V[k].u;leg();draw()}}
+function vent(el,d){legend(el,d.ph);const P=v=>v/d.max*100;
+  el.insertAdjacentHTML('beforeend','<div class="vt">'+d.rows.map(r=>`<div class="vt-r"><b>${esc(r[0])}${r[2]?'<small>'+esc(r[2])+'</small>':''}</b><div class="vt-t">${r[1].map(g=>`<div class="vt-s" style="left:${P(g[0])}%;width:${P(g[1]-g[0])}%;background:${d.ph[g[2]][1]}"></div>`).join('')}<div class="vt-m"></div></div></div>`).join('')
+    +'<div class="vt-r vt-x"><span></span><div class="vt-k">'+d.ticks.map(t=>`<span style="left:${P(t[0])}%">${esc(t[1])}</span>`).join('')+'</div></div>'
+    +`<div class="vt-r vt-c"><span></span><input type="range" min="0" max="${d.max}" value="${d.def}" aria-label="Días desde el estreno"></div><div class="vt-o" aria-live="polite"></div></div>`);
+  const w=el.querySelector('.vt'),rg=w.querySelector('input'),o=w.querySelector('.vt-o'),ms=w.querySelectorAll('.vt-m');
+  const set=v=>{v=Math.round(v);rg.value=v;ms.forEach(m=>m.style.left=P(v)+'%');
+    const mm=Math.round(v/15)/2,mo=v<30?'':' · '+num(mm,mm%1?1:0)+(mm===1?' mes':' meses');
+    o.innerHTML='<span class="vt-d">'+(v?'Día '+v+esc(mo):'Día del estreno')+'</span>'+d.rows.map(r=>{const g=r[1].find(g=>v>=g[0]&&v<g[1])||r[1][r[1].length-1];return`<span class="vt-p"><i style="background:${d.ph[g[2]][1]}"></i>${esc(r[0].split(' · ')[0])}: <b>${esc(d.ph[g[2]][0].toLowerCase())}</b></span>`}).join('')};
+  rg.oninput=()=>set(+rg.value);
+  w.querySelectorAll('.vt-t').forEach(t=>{t.onpointermove=e=>{if(e.pointerType==='mouse'||e.buttons){const b=t.getBoundingClientRect();set(Math.max(0,Math.min(d.max,(e.clientX-b.left)/b.width*d.max)))}}});
+  set(d.def);
+  if(d.st)el.insertAdjacentHTML('beforeend','<div class="pst" style="margin-top:16px">'+d.st.map(x=>`<div class="pst-i"><b style="color:var(--teal)">${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')+'</div>')}
+function pair(el,d){legend(el,[[d.a,C.mut],[d.b,d.cb||C.sun]]);
+  const mx=Math.max(...d.r.flatMap(r=>[r[1],r[2]])),fm=v=>(d.pre||'')+num(v,d.dec||0)+(d.suf||'');
+  const ch=r=>{if(d.nochg)return'';const df=d.pp?r[2]-r[1]:(r[2]/r[1]-1)*100;return`<span class="pr-c" style="color:${df>=0?'var(--teal)':'var(--red)'}">${(df>=0?'+':'−')+num(Math.abs(df),d.pp?1:0)+(d.pp?' pp':'%')}</span>`};
+  el.insertAdjacentHTML('beforeend','<div class="pr">'+d.r.map(r=>`<div class="pr-r"><b>${esc(r[0])}${r[3]?'<small>'+esc(r[3])+'</small>':''}</b><div class="pr-b"><div class="pr-l"><div class="track"><div class="fill" style="width:${r[1]/mx*100}%;background:var(--mut);opacity:.55"></div></div><span class="val">${esc(fm(r[1]))}</span></div><div class="pr-l"><div class="track"><div class="fill" style="width:${r[2]/mx*100}%;background:${d.cb||'var(--sun)'}"></div></div><span class="val">${esc(fm(r[2]))}</span></div></div>${ch(r)}</div>`).join('')+'</div>');
+  if(d.st)el.insertAdjacentHTML('beforeend','<div class="pst" style="margin-top:16px">'+d.st.map(x=>`<div class="pst-i"><b style="color:var(--sun)">${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')+'</div>')}
+function dual(el,d){
+  if(d.fmt){legend(el,[[d.h[0],C.red],[d.h[1],C.teal]]);el.lastElementChild.classList.add('du-lg')}
+  const m1=Math.max(...d.r.map(r=>r[1])),m2=Math.max(...d.r.map(r=>r[2]));
+  const f=document.createElement('div');f.className='fq';
+  f.innerHTML='<div class="du'+(d.fmt?' du-x':'')+'"><div class="du-h"><span></span><span>'+esc(d.h[0])+'</span><span>'+esc(d.h[1])+'</span></div>'+d.r.map((r,i)=>`<div class="du-r row hov" data-i="${i}" tabindex="0"><b>${esc(r[0])}</b><div class="du-c"><div class="track"><div class="fill" style="width:${r[1]/m1*100}%;background:var(--red)"></div></div><span class="val">${esc(d.fmt?d.fmt[0][1]+num(r[1],d.fmt[0][0])+d.fmt[0][2]:num(r[1],1)+'%')}</span></div><div class="du-c"><div class="track"><div class="fill" style="width:${r[2]/m2*100}%;background:var(--teal)"></div></div><span class="val">${esc(d.fmt?d.fmt[1][1]+num(r[2],d.fmt[1][0])+d.fmt[1][2]:'US$ '+num(r[2],2))}</span></div></div>`).join('')+'</div><div class="tip"></div>';
+  el.append(f);const tip=f.querySelector('.tip');
+  const show=e=>{const row=e.target.closest('.du-r');if(!row){tip.style.opacity=0;return}const r=d.r[+row.dataset.i],t=d.tips[r[0]]||'',b=row.getBoundingClientRect(),R=f.getBoundingClientRect();
+    showTip(f,tip,b.left-R.left+b.width*.75,b.top-R.top,'<b>'+esc(r[0])+'</b>'+t.split(' · ').map(esc).join('<br>'))};
+  f.addEventListener('pointerover',show);f.addEventListener('focusin',show);f.addEventListener('click',show);
+  f.addEventListener('pointerleave',()=>tip.style.opacity=0);
+}
+function lbx(el,d){line(el,d.line);el.insertAdjacentHTML('beforeend','<div class="pst">'+d.st.map(x=>`<div class="pst-i"><b style="color:${d.line.s[0].c||'var(--pink)'};white-space:normal">${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')+'</div>')}
+function sc(el,d){
+  const zi=p=>d.quads?(p[1]<=d.vx?0:1)+(p[2]>=d.vy?0:2):p[3];
+  const col=p=>d.quads?d.quads[zi(p)][1]:d.gs[p[3]][1];
+  legend(el,(d.quads||d.gs).map((g,i)=>[g[0]+(d.quads?'':' ('+d.pts.filter(p=>p[3]===i).length+')'),g[1]]));
+  const{f,s,tip}=figure(el,500);
+  const draw=()=>{const W=f.clientWidth,H=f.clientHeight;if(!W)return;const sm=W<520,m={l:sm?44:64,r:16,t:30,b:44};
+    const X=v=>m.l+(W-m.l-m.r)*v/d.xmax;
+    const Y=d.ylog?v=>m.t+(H-m.t-m.b)*(1-Math.log(v/d.ymin)/Math.log(d.ymax/d.ymin)):v=>m.t+(H-m.t-m.b)*(1-v/d.ymax);
+    const y0=d.ylog?d.ymin:0;let g='';
+    if(d.shade)g+=`<rect x="${X(d.shade[0])}" y="${Y(d.ymax)}" width="${X(d.shade[1])-X(d.shade[0])}" height="${Y(y0)-Y(d.ymax)}" fill="var(--vio)" fill-opacity=".1"/><text x="${X(d.shade[0])+8}" y="${Y(d.ymax)+18}" style="fill:var(--vio);font-weight:700">${esc(sm?'Ventana corta':d.shade[2])}</text>`;
+    if(d.quads){const zr=[[0,d.vy,d.vx,d.ymax],[d.vx,d.vy,d.xmax,d.ymax],[0,y0,d.vx,d.vy],[d.vx,y0,d.xmax,d.vy]];
+      zr.forEach((r,i)=>{g+=`<rect x="${X(r[0])}" y="${Y(r[3])}" width="${X(r[2])-X(r[0])}" height="${Y(r[1])-Y(r[3])}" fill="${d.quads[i][1]}" fill-opacity=".09"/>`;const right=i%2===1,top=i<2;
+        if(!sm)g+=`<text class="zl" x="${right?X(r[2])-10:X(r[0])+10}" y="${top?Y(r[3])+20:Y(r[1])-10}" text-anchor="${right?'end':'start'}" style="fill:${d.quads[i][1]}">${esc(d.quads[i][0])}</text>`});
+      g+=`<line x1="${X(d.vx)}" x2="${X(d.vx)}" y1="${Y(d.ymax)}" y2="${Y(y0)}" stroke="var(--mut)" stroke-dasharray="5 5"/><line x1="${X(0)}" x2="${X(d.xmax)}" y1="${Y(d.vy)}" y2="${Y(d.vy)}" stroke="var(--mut)" stroke-dasharray="5 5"/>`;
+      if(!sm)g+=`<text x="${X(d.vx)+6}" y="${Y(y0)-8}" style="fill:var(--mut)">${esc('promedio US$ '+num(d.vx)+' M')}</text><text x="${X(d.xmax)-8}" y="${Y(d.vy)-6}" text-anchor="end" style="fill:var(--mut)">${esc('mediana '+num(d.vy,1)+'×')}</text>`}
+    if(d.be)g+=`<line x1="${X(0)}" x2="${X(d.xmax)}" y1="${Y(d.be)}" y2="${Y(d.be)}" stroke="var(--sun)" stroke-opacity=".7" stroke-dasharray="2 4"/>`+(sm?'':`<text x="${X(d.xmax)-8}" y="${Y(d.be)+16}" text-anchor="end" style="fill:var(--sun)">${esc(num(d.be,1)+'×: referencia para cubrir costos')}</text>`);
+    const yt=d.ylog?[1,2,4,8,16,32].filter(v=>v<=d.ymax):Array.from({length:Math.floor(d.ymax/100)+1},(_,i)=>i*100);
+    yt.forEach(v=>{g+=`<line class="grid-l" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${esc(num(v)+(d.ylog?'×':''))}</text>`});
+    const xs=d.xmax>200?100:20;for(let v=0;v<=d.xmax;v+=xs)g+=`<text x="${X(v)}" y="${H-24}" text-anchor="middle">${esc(num(v))}</text>`;
+    g+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle">${esc(d.xl)}</text><text x="${m.l}" y="14">${esc(d.yl)}</text>`;
+    const R=p=>p[4]?Math.max(6,Math.sqrt(p[4])*(sm?.28:.38)):(sm?6:8);
+    d.pts.slice().sort((a,b)=>(b[4]||0)-(a[4]||0)).forEach(p=>{g+=`<circle cx="${X(p[1])}" cy="${Y(p[2])}" r="${R(p)}" fill="${col(p)}" fill-opacity="${p[4]?.75:.9}" stroke="var(--surf)" stroke-width="2"/>`});
+    if(!sm){const box=[];d.pts.filter(p=>d.lab.includes(p[0])).sort((a,b)=>b[2]-a[2]).forEach(p=>{const t=p[0]+(d.ylog?' '+num(p[2],1)+'×':''),px=X(p[1]),py=Y(p[2]),off=R(p)+6,w=t.length*7.2+6,rt=px+off+w>W-m.r;let lx=rt?px-off-w:px+off,ly=py,k=0;
+      const hit=()=>box.some(b=>lx<b.x+b.w&&lx+w>b.x&&Math.abs(ly-b.y)<16);
+      while(hit()&&k<12){k++;ly=py+(k%2?1:-1)*Math.ceil(k/2)*16}
+      box.push({x:lx,y:ly,w});
+      if(Math.abs(ly-py)>2)g+=`<line x1="${rt?lx+w:lx}" y1="${ly}" x2="${rt?px-off+3:px+off-3}" y2="${py}" stroke="var(--mut)" stroke-width="1"/>`;
+      g+=`<text class="nm" x="${lx}" y="${ly+4}">${esc(t)}</text>`})}
+    s.innerHTML=g;
+    s.onpointermove=e=>{const r=s.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=1200;d.pts.forEach(p=>{const dd=(X(p[1])-x)**2+(Y(p[2])-y)**2;if(dd<bd){bd=dd;b=p}});
+      if(!b){tip.style.opacity=0;return}
+      const h=d.ylog?['Presupuesto: US$ '+num(b[1])+' M','Taquilla: US$ '+num(b[4])+' M','Recuperó '+num(b[2],1)+' veces su presupuesto']:[num(b[1])+' días solo en cines','Taquilla en EE.UU.: US$ '+num(b[2],1)+' M',d.gs[b[3]][0]];
+      showTip(f,tip,X(b[1]),Y(b[2]),'<b>'+esc(b[0])+'</b>'+h.map(esc).join('<br>'))};
+    s.onpointerleave=()=>tip.style.opacity=0;
+  };watch(f,draw);
+}
+function strip(el,d){
+  legend(el,[['Recaudó 2,5 veces su presupuesto o más','#4fd27a'],['No llegó a 2,5 veces','#ff5a5a']]);
+  const{f,s,tip}=figure(el,340);
+  const draw=()=>{const W=f.clientWidth,H=f.clientHeight;if(!W)return;const sm=W<520,m={l:sm?70:96,r:16,t:20,b:40},lo=.5,hi=12;
+    const X=v=>m.l+(W-m.l-m.r)*Math.log(v/lo)/Math.log(hi/lo),rh=(H-m.t-m.b)/d.rows.length;let g='';
+    g+=`<rect x="${X(lo)}" y="${m.t}" width="${X(d.be)-X(lo)}" height="${H-m.t-m.b}" fill="#ff5a5a" fill-opacity=".07"/>`;
+    [.5,1,2,4,8].forEach(v=>{g+=`<line class="grid-l" x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}"/><text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle">${esc(num(v,1,0)+'×')}</text>`});
+    g+=`<line x1="${X(d.be)}" x2="${X(d.be)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--mut)" stroke-dasharray="5 5"/><text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle">Veces que recaudó su presupuesto</text>`;
+    const pts=[],lbl=[];
+    d.rows.forEach((row,ri)=>{const cy=m.t+rh*ri+rh/2,ms=row[1].map(p=>p[1]).sort((a,b)=>a-b),med=ms.length%2?ms[(ms.length-1)/2]:(ms[ms.length/2-1]+ms[ms.length/2])/2;
+      g+=`<text class="big" x="0" y="${cy+5}">${esc(row[0])}</text>`;
+      g+=`<line x1="${X(med)}" x2="${X(med)}" y1="${cy-rh*.38}" y2="${cy+rh*.38}" stroke="var(--sun)" stroke-width="3"/><text x="${X(med)}" y="${cy-rh*.38-6}" text-anchor="middle" style="fill:var(--sun);font-weight:700">${esc('mediana '+num(med,1)+'×')}</text>`;
+      const used=[];row[1].slice().sort((a,b)=>a[1]-b[1]).forEach(p=>{const x=X(p[1]);let k=0,y=cy;while(used.some(u=>Math.abs(u[0]-x)<13&&Math.abs(u[1]-y)<13)&&k<10){k++;y=cy+(k%2?1:-1)*Math.ceil(k/2)*13}used.push([x,y]);pts.push([p,x,y]);
+        g+=`<circle cx="${x}" cy="${y}" r="6.5" fill="${p[1]>=d.be?'#4fd27a':'#ff5a5a'}" fill-opacity=".9" stroke="var(--surf)" stroke-width="1.5"/>`;
+        if(!sm&&d.lab.includes(p[0])){const t=p[0].replace('Indiana Jones and the Dial of Destiny','Indiana Jones 5').replace('Avatar: The Way of Water','Avatar 2'),w=t.length*7.2;let ok=null;for(const ly of [cy-rh*.3,cy+rh*.3+8]){if(!lbl.some(b=>Math.abs(b[1]-ly)<14&&x-w/2<b[0]+b[2]/2&&x+w/2>b[0]-b[2]/2)){ok=ly;break}}if(ok!=null){lbl.push([x,ok,w]);g+=`<line x1="${x}" x2="${x}" y1="${ok<y?ok+3:ok-12}" y2="${ok<y?y-7:y+7}" stroke="var(--mut)" stroke-width="1"/><text class="nm" x="${x}" y="${ok}" text-anchor="middle">${esc(t)}</text>`}}})});
+    s.innerHTML=g;
+    s.onpointermove=e=>{const r=s.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=200;pts.forEach(q=>{const dd=(q[1]-x)**2+(q[2]-y)**2;if(dd<bd){bd=dd;b=q}});
+      if(!b){tip.style.opacity=0;return}const p=b[0];showTip(f,tip,b[1],b[2],'<b>'+esc(p[0]+' ('+p[2]+')')+'</b>'+esc('Presupuesto: US$ '+num(p[3])+' M')+'<br>'+esc('Taquilla: US$ '+num(p[4])+' M')+'<br>'+esc('Recaudó '+num(p[1],1)+' veces su presupuesto'))};
+    s.onpointerleave=()=>tip.style.opacity=0;
+  };watch(f,draw);
+}
+const _strip=strip;strip=function(el,d){_strip(el,d);el.insertAdjacentHTML('beforeend','<div class="pst-sm">'+(d.sth?'<span class="pst-h">'+esc(d.sth)+'</span>':'')+'<div class="pst">'+d.st.map(x=>`<div class="pst-i"><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')+'</div></div>')};
+function stk(el,d){legend(el,d.c);el.insertAdjacentHTML('beforeend','<div class="stk">'+d.r.map(r=>`<div class="stk-r"><div class="stk-l"><b>${esc(r[0])}</b>${r[2]?'<small>'+esc(r[2])+'</small>':''}</div><div class="stk-b">${r[1].map((v,i)=>v?`<div style="width:${v}%;background:${d.c[i][1]};${i===r[1].length-1&&d.restMuted?'opacity:.35':''}" title="${esc(d.c[i][0]+': '+num(v,0)+'%')}">${v>=7?esc(num(v,0)+'%'):''}</div>`:'').join('')}</div></div>`).join('')+'</div>')}
+function tbl(el,d){const heat=d.h.includes('2025*')&&d.h.includes('Plataforma');el.insertAdjacentHTML('beforeend','<div class="tblw"><table class="ptbl'+(heat?' heatmap':'')+'"><thead><tr>'+d.h.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+d.r.map(r=>'<tr>'+r.map((c,i)=>'<td data-h="'+esc(d.h[i])+'"'+(heat&&i>0?' class="heat" style="--heat:'+Math.max(0,Math.min(58,parseFloat(c)/54*58))+'%"':'')+'>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>')}
+function bst(el,d){bars(el,d);el.lastElementChild.classList.add('wide');el.insertAdjacentHTML('beforeend','<div class="pst">'+d.st.map(x=>`<div class="pst-i"><b style="color:var(--vio)">${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')+'</div>')}
+function eras(el,d){
+  const avg=d.e.map((_,i)=>{const L=d.f.filter(x=>x[3]===i);return L.reduce((a,x)=>a+x[2],0)/L.length});
+  legend(el,d.e.map((e,i)=>[e[0]+' · promedio US$ '+num(avg[i])+' M',e[1]]).concat([['US$ 1.000 M','var(--mut)',1]]));
+  const{f,s,tip}=figure(el,380);
+  const draw=()=>{const W=f.clientWidth,H=f.clientHeight;if(!W)return;const sm=W<520,m={l:sm?40:52,r:8,t:16,b:30},n=d.f.length,top=3000;
+    const bw=(W-m.l-m.r)/n,Y=v=>m.t+(H-m.t-m.b)*(1-v/top);let g='';
+    for(let v=0;v<=top;v+=1000)g+=`<line class="grid-l" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${esc(num(v))}</text>`;
+    g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(1000)}" y2="${Y(1000)}" stroke="var(--mut)" stroke-dasharray="5 5"/>`;
+    d.f.forEach((x,i)=>{const c=d.e[x[3]][1];g+=`<rect x="${m.l+i*bw+bw*.15}" y="${Y(x[2])}" width="${bw*.7}" height="${Y(0)-Y(x[2])}" rx="3" fill="${c}" fill-opacity=".85"/>`});
+    d.e.forEach((e,k)=>{const idx=d.f.map((x,i)=>x[3]===k?i:-1).filter(i=>i>=0),x0=m.l+idx[0]*bw,x1=m.l+(idx[idx.length-1]+1)*bw;
+      g+=`<line x1="${x0+2}" x2="${x1-2}" y1="${Y(avg[k])}" y2="${Y(avg[k])}" stroke="${e[1]}" stroke-width="3"/><text x="${(x0+x1)/2}" y="${H-10}" text-anchor="middle" style="fill:${e[1]};font-weight:700">${esc(sm?['2016–19','2021–22','2023–25'][k]:e[0].replace(/ \(.*\)/,'')+' '+e[0].match(/\((.*)\)/)[1])}</text>`});
+    [['Avengers: Endgame'],['Spider-Man: No Way Home'],['Deadpool & Wolverine'],['The Marvels']].forEach(([nm])=>{const i=d.f.findIndex(x=>x[0]===nm);if(i<0||sm)return;const x=m.l+i*bw+bw/2,y=Y(d.f[i][2]);g+=`<text class="nm" x="${x}" y="${y-8}" text-anchor="middle">${esc(nm.replace('Spider-Man: ',''))}</text>`});
+    s.innerHTML=g;
+    s.onpointermove=e=>{const r=s.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r.left-m.l)/bw))),x=d.f[i];showTip(f,tip,m.l+i*bw+bw/2,Y(x[2]),'<b>'+esc(x[0]+' ('+x[1]+')')+'</b>'+esc('US$ '+num(x[2])+' M en el mundo'))};
+    s.onpointerleave=()=>tip.style.opacity=0;
+  };watch(f,draw);
+}
+
+/* resultado (ganancia/pérdida) 2023 vs 2025, con cero */
+function pnl(el,d){
+  legend(el,[[d.a,C.mut],[d.b+': gana','var(--teal)'],[d.b+': pierde','var(--red)']]);
+  const{f,s,tip}=figure(el,d.r.length*52+44);
+  const draw=()=>{const W=f.clientWidth;if(!W)return;const sm=W<520,m={l:sm?122:128,r:sm?14:30};
+    const all=d.r.flatMap(r=>[r[1],r[2]]),lo=Math.min(0,...all),hi=Math.max(0,...all),X=v=>m.l+(W-m.l-m.r)*(v-lo)/(hi-lo),fm=v=>(v<0?'−':v>0?'+':'')+'US$ '+num(Math.abs(v),1)+' mil M';
+    let g=`<line x1="${X(0)}" x2="${X(0)}" y1="6" y2="${d.r.length*52+14}" stroke="var(--ink)" stroke-opacity=".35" stroke-dasharray="4 4"/><text x="${X(0)}" y="${d.r.length*52+32}" text-anchor="middle">0</text>`;
+    for(let v=Math.ceil(lo/5)*5;v<=hi;v+=5){if(v)g+=`<text x="${X(v)}" y="${d.r.length*52+32}" text-anchor="middle">${esc((v<0?'−':'')+num(Math.abs(v)))}</text>`}
+    d.r.forEach((r,i)=>{const y=24+i*52,c=r[2]>=0?'var(--teal)':'var(--red)',L=r[2]<r[1]||X(r[2])>W-(sm?60:150);
+      g+=`<text x="0" y="${y+5}" class="big">${esc(r[0])}</text><line x1="${X(r[1])}" x2="${X(r[2])}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/>`;
+      g+=`<circle cx="${X(r[1])}" cy="${y}" r="7" fill="var(--mut)"/><circle cx="${X(r[2])}" cy="${y}" r="9" fill="${c}"/>`;
+      g+=`<text x="${X(r[2])+(L?-15:15)}" y="${y+5}" text-anchor="${L?'end':'start'}" class="big" style="fill:${c}">${esc((r[4]?'≈ ':'')+(sm?num(r[2],1):fm(r[2])))}</text>`;
+      if(!sm)g+=`<text x="${X(r[1])+(r[2]<r[1]?13:-13)}" y="${y+5}" text-anchor="${r[2]<r[1]?'start':'end'}">${esc(num(r[1],1))}</text>`});
+    s.innerHTML=g;
+    s.onpointermove=e=>{const b=s.getBoundingClientRect(),i=Math.max(0,Math.min(d.r.length-1,Math.round((e.clientY-b.top-24)/52))),r=d.r[i];showTip(f,tip,X(r[2]),24+i*52-6,'<b>'+esc(r[0])+'</b>'+esc(d.a+': '+fm(r[1]))+'<br>'+esc(d.b+': '+(r[4]?'≈ ':'')+fm(r[2]))+'<br>'+esc(r[3]))};
+    s.onpointerleave=()=>tip.style.opacity=0;
+  };watch(f,draw);
+  if(d.st)el.insertAdjacentHTML('beforeend','<div class="pst" style="margin-top:4px">'+d.st.map(x=>`<div class="pst-i"><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')+'</div>');
+}
+const stt=(el,d)=>{if(d.st)el.insertAdjacentHTML('beforeend','<div class="pst" style="margin-top:4px">'+d.st.map(x=>`<div class="pst-i"><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')+'</div>')};
+function cst(el,d){cols(el,d);stt(el,d)}
+function lst(el,d){line(el,d);stt(el,d)}
+
+
+/* carrusel de tarjetas */
+function swipe(el,d){
+  const n=d.c.length,w=document.createElement('div');w.className='sw';
+  const viz=c=>{if(c.bars){const m=Math.max(...c.bars.map(b=>b[1]));return (c.bt?'<p class="sw-bt">'+esc(c.bt)+'</p>':'')+'<div class="sw-bars">'+c.bars.map(b=>`<div class="sw-br"><span>${esc(b[0])}</span><div><i style="width:${b[1]/m*100}%;background:${c.c}"></i></div><b>${esc((c.bp||'')+num(b[1],b[1]%1?(c.bd??2):0)+(c.bu||''))}</b></div>`).join('')+'</div>'}
+    if(c.tl)return '<ol class="sw-tl">'+c.tl.map(t=>`<li><b style="color:${c.c}">${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join('')+'</ol>';return ''};
+  w.innerHTML='<div class="sw-track" tabindex="0" aria-label="Tarjetas: usá las flechas para pasar">'+d.c.map((c,i)=>`<article class="sw-c" style="--cc:${c.c}" aria-label="${i+1} de ${n}: ${esc(c.k)}"><div class="sw-top"><span class="sw-k">${String(i+1).padStart(2,'0')} · ${esc(c.k)}</span><b class="sw-big">${esc(c.big)}</b><p class="sw-bl">${esc(c.bl)}</p></div><div class="sw-v">${viz(c)}</div><p class="sw-x">${esc(c.x)}</p><ul class="sw-ej">${c.ej.map(e=>'<li>'+esc(e)+'</li>').join('')}</ul></article>`).join('')+'</div>'
+   +'<div class="sw-nav"><button type="button" class="sw-a" data-d="-1" aria-label="Anterior">←</button><div class="sw-dots">'+d.c.map((c,i)=>`<button type="button" data-i="${i}" aria-label="Ir a ${esc(c.k)}"></button>`).join('')+'</div><span class="sw-n">1 / '+n+'</span><button type="button" class="sw-a" data-d="1" aria-label="Siguiente">→</button></div>';
+  el.append(w);const tr=w.querySelector('.sw-track'),cs=[...tr.children],dots=[...w.querySelectorAll('.sw-dots button')],lab=w.querySelector('.sw-n');let cur=0;
+  const go=i=>{i=Math.max(0,Math.min(n-1,i));tr.scrollTo({left:cs[i].offsetLeft-tr.offsetLeft-(tr.clientWidth-cs[i].offsetWidth)/2,behavior:'smooth'})};
+  const upd=()=>{const c=tr.scrollLeft+tr.clientWidth/2;let b=0,bd=1e9;cs.forEach((x,i)=>{const m=x.offsetLeft-tr.offsetLeft+x.offsetWidth/2,dd=Math.abs(m-c);if(dd<bd){bd=dd;b=i}});cur=b;dots.forEach((x,i)=>x.classList.toggle('on',i===b));cs.forEach((x,i)=>x.classList.toggle('on',i===b));lab.textContent=(b+1)+' / '+n};
+  tr.addEventListener('scroll',()=>requestAnimationFrame(upd));
+  w.querySelectorAll('.sw-a').forEach(b=>b.onclick=()=>go(cur+ +b.dataset.d));dots.forEach(b=>b.onclick=()=>go(+b.dataset.i));
+  tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+  upd();
+}
+
+
+/* ganancia o pérdida por año, con selector */
+function pbar(el,d){
+  const ys=[d.a,d.b],w=document.createElement('div');w.className='pb';
+  const all=d.r.flatMap(r=>[r[1],r[2]]),lo=Math.min(...all),hi=Math.max(...all),z=-lo/(hi-lo)*100;
+  w.innerHTML='<div class="tog pb-t" role="group" aria-label="Elegir año">'+ys.map((y,i)=>`<button type="button" class="${i?'on':''}" aria-pressed="${!!i}" data-i="${i}">${esc(y)}</button>`).join('')+'</div>'
+   +'<div class="pb-h"><span>Pierde</span><span>Gana</span></div><div class="pb-rows">'+d.r.map(r=>`<div class="pb-r"><span class="pb-n">${esc(r[0])}</span><div class="pb-tr"><i class="pb-z" style="left:${z}%"></i><i class="pb-b"></i><b class="pb-v"></b></div></div>`).join('')+'</div><p class="pb-note"></p>';
+  el.append(w);
+  const draw=k=>{w.querySelectorAll('.pb-t button').forEach((b,i)=>{b.classList.toggle('on',i===k);b.setAttribute('aria-pressed',i===k)});
+    w.querySelectorAll('.pb-r').forEach((row,i)=>{const r=d.r[i],v=r[k+1],pos=v>=0,len=Math.abs(v)/(hi-lo)*100,b=row.querySelector('.pb-b'),t=row.querySelector('.pb-v');
+      b.style.left=(pos?z:z-len)+'%';b.style.width=len+'%';b.style.background=pos?'var(--teal)':'var(--red)';
+      t.textContent=(k&&r[4]?'≈ ':'')+(v<0?'−':'+')+'US$ '+num(Math.abs(v),1)+' mil M';t.style.color=pos?'var(--teal)':'var(--red)';
+      const end=z+len;t.style.right='';t.style.left='';
+      if(pos&&end>80){t.style.right=`calc(${100-end}% + 10px)`;t.style.color='var(--bg)'}else t.style.left=`calc(${pos?end:z}% + 10px)`;
+      row.title=r[0]+' · '+r[3]});
+    w.querySelector('.pb-note').textContent=k?'≈ valor aproximado (ver metodología)':''};
+  w.querySelector('.pb-t').onclick=e=>{const b=e.target.closest('button');if(b)draw(+b.dataset.i)};
+  draw(1);stt(el,d)}
+/* línea de suscriptores con hitos */
+function ntl(el,d){
+  const{f,s,tip}=figure(el,420);const n=d.v.length;
+  const q=d.v.map((_,i)=>i===n-1?24:i);
+  const draw=()=>{const W=f.clientWidth,H=f.clientHeight;if(!W)return;const sm=W<560,m={l:sm?36:48,r:sm?12:30,t:sm?56:96,b:30},lo=150,top=350;
+    const X=i=>m.l+q[i]*(W-m.l-m.r)/24,Y=v=>m.t+(H-m.t-m.b)*(1-(v-lo)/(top-lo));let g='';
+    for(let v=lo;v<=top;v+=50)g+=`<line class="grid-l" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+    g+=`<rect x="${X(12)}" y="${m.t-10}" width="${X(20)-X(12)}" height="${H-m.b-m.t+10}" fill="var(--teal)" opacity=".07"/>`;
+    const pts=d.v.slice(0,n-1).map((v,i)=>X(i)+','+Y(v)).join(' ');
+    g+=`<polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linejoin="round"/><line x1="${X(n-2)}" y1="${Y(d.v[n-2])}" x2="${X(n-1)}" y2="${Y(d.v[n-1])}" stroke="var(--red)" stroke-width="3" stroke-dasharray="6 6"/>`;
+    g+=`<polyline points="${d.v.slice(8,13).map((v,i)=>X(i+8)+','+Y(v)).join(' ')}" fill="none" stroke="var(--sun)" stroke-width="4.5"/>`;
+    d.v.forEach((v,i)=>g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${i===n-1?6:2.5}" fill="${i===n-1?'var(--surf)':'var(--red)'}" stroke="var(--red)" stroke-width="2"${i===n-1?' stroke-dasharray="3 2"':''}/>`);
+    d.ev.forEach((e,k)=>{const x=X(e[0]),y=Y(d.v[e[0]]),ty=sm?m.t-40:m.t-78+((k===2)?34:0),lab=sm?String(k+1):e[1];
+      g+=`<line x1="${x}" x2="${x}" y1="${ty+12}" y2="${y-6}" stroke="var(--mut)" stroke-opacity=".6" stroke-dasharray="2 3"/>`;
+      if(sm)g+=`<circle cx="${x}" cy="${ty+2}" r="9" fill="var(--surf)" stroke="var(--acc)"/><text x="${x}" y="${ty+6}" text-anchor="middle" class="big" style="font-size:11px">${k+1}</text>`;
+      else{const an=k===d.ev.length-1?'end':k===0?'start':'middle',dx=an==='end'?8:an==='start'?-8:0;g+=`<text x="${x+dx}" y="${ty}" text-anchor="${an}" class="big">${esc(e[1])}</text><text x="${x+dx}" y="${ty+15}" text-anchor="${an}">${esc(e[2])}</text>`}});
+    [[1,'2020'],[5,'2021'],[9,'2022'],[13,'2023'],[17,'2024'],[n-1,'Fin 2025']].forEach(([i,l])=>{const x=i===n-1?X(i):X(i)-((W-m.l-m.r)/24)*0.5;if(i!==n-1)g+=`<line x1="${x}" x2="${x}" y1="${H-m.b}" y2="${H-m.b+5}" stroke="var(--line)"/>`;g+=`<text x="${i===n-1?x:x+((W-m.l-m.r)/24)*2}" y="${H-8}" text-anchor="${i===n-1?'end':'middle'}">${esc(sm&&i===n-1?'2025':l)}</text>`});
+    g+=`<text class="big" x="${X(n-1)}" y="${Y(d.v[n-1])-14}" text-anchor="end">+325 M</text>`;
+    s.innerHTML=g;
+    s.onpointermove=e=>{const r=s.getBoundingClientRect(),qq=(e.clientX-r.left-m.l)/((W-m.l-m.r)/24),i=qq>22?n-1:Math.max(0,Math.min(n-2,Math.round(qq))),ev=d.ev.find(x=>x[0]===i);
+      showTip(f,tip,X(i),Y(d.v[i]),'<b>'+esc(i===n-1?'Fines de 2025':d.x[i].replace('T','Trim. ').replace(/ (\d\d)$/,' 20$1'))+'</b>'+esc((i===n-1?'más de ':'')+num(d.v[i],i===n-1?0:1)+' M')+(ev?'<br>'+esc(ev[1]+': '+ev[2]):''))};
+    s.onpointerleave=()=>tip.style.opacity=0;
+  };watch(f,draw);
+  el.insertAdjacentHTML('beforeend','<div class="legend nt-lg"><span><i style="background:var(--sun)"></i>2022: estancado</span><span><i style="background:var(--teal);opacity:.4"></i>Desde el plan con anuncios y el cobro por compartir</span></div>'+'<ol class="nt-ev">'+d.ev.map(e=>`<li><b>${esc(e[1])}</b> · ${esc(e[2])}</li>`).join('')+'</ol>');
+  stt(el,d)}
+/* precios como ticket */
+function tags(el,d){
+  const P=v=>'US$ '+num(v,2),T=d.tot;
+  let h='<div class="tk"><div class="tk-h"><span>Plan sin anuncios</span><span>2020</span><span>2026</span><span></span></div>';
+  h+=d.r.map(r=>{const x=r[2]/r[1];return `<div class="tk-r"><span class="tk-n">${esc(r[0])}</span><s>${esc(P(r[1]))}</s><b>${esc(P(r[2]))}</b><em class="${x>=2?'hot':''}">×${esc(num(x,1))}</em><div class="tk-bar"><i style="width:${Math.min(100,(x-1)/2*100)}%" class="${x>=2?'hot':''}"></i></div></div>`}).join('');
+  h+=`<div class="tk-r tk-tot"><span class="tk-n">${esc(T[0])}</span><s>${esc(P(T[1]))}</s><b>${esc(P(T[2]))}</b><em>+${num((T[2]/T[1]-1)*100,0)}%</em></div></div>`;
+  el.insertAdjacentHTML('beforeend',h);stt(el,d)}
+
+const R={pbar,ntl,tags,swipe,pnl,cst,lst,dots,div,gap,seas,racha,stair,line,cols,bars,franq,dumb,scatter,quad,concl,prem,aud,dual,lbx,sc,strip,bst,eras,stk,tbl,pair,ltog,vent,lsel,lsw};
+
+
+/* barras divergentes (variación entre temporadas) */
+function div(el,d){
+  const r=d.r.slice().sort((a,b)=>b[1]-a[1]),mn=Math.min(0,...r.map(x=>x[1])),mx=Math.max(0,...r.map(x=>x[1])),rg=mx-mn,z=(-mn)/rg*100;
+  const f=document.createElement('div');f.className='fq';
+  f.innerHTML='<div class="dv">'+r.map((x,i)=>{const w=Math.abs(x[1])/rg*100,pos=x[1]>=0;
+    return `<div class="dv-r${x[2]?' hov':''}" data-i="${i}" ${x[2]?'tabindex="0"':''}><span>${esc(x[0])}</span><div class="dv-t" style="--z:${z}%"><i style="${pos?'left:'+z+'%':'right:'+(100-z)+'%'};width:${w}%;background:${pos?'var(--teal)':'var(--red)'}"></i></div><b class="${pos?'up':'down'}">${esc((pos?'+':'−')+num(Math.abs(x[1]),1)+'%')}</b></div>`}).join('')+'</div><div class="tip"></div>';
+  el.append(f);const tip=f.querySelector('.tip');
+  const show=e=>{const row=e.target.closest('.dv-r.hov');if(!row){tip.style.opacity=0;return}const x=r[+row.dataset.i],b=row.getBoundingClientRect(),R=f.getBoundingClientRect();
+    showTip(f,tip,b.left-R.left+b.width/2,b.top-R.top,'<b>'+esc(x[0])+'</b>'+esc(x[2]))};
+  f.addEventListener('pointerover',show);f.addEventListener('focusin',show);f.addEventListener('click',show);
+  f.addEventListener('pointerleave',()=>tip.style.opacity=0);
+  if(d.st)el.insertAdjacentHTML('beforeend','<div class="pst" style="margin-top:4px">'+d.st.map(x=>`<div class="pst-i"><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')+'</div>');
+}
+
+/* tiempo entre temporadas: grupos de barras con referencia de 1 año */
+function gap(el,d){
+  const mx=Math.max(...d.g.flatMap(g=>g[1].map(r=>r[1]))),rp=d.ref/mx*100;
+  let h='<div class="pst gp-st">'+d.st.map((x,i)=>`<div class="pst-i${i===d.st.length-1?' on':''}"><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')+'</div>'+(d.cap===''?'':'<p class="gp-cap">'+esc(d.cap||'Promedio de la industria según Ampere Analysis')+'</p>');
+  h+=d.g.map((g,gi)=>`<div class="gp-g"><h3>${esc(g[0])}</h3>`+g[1].map((r,i)=>`<div class="row hov gp-r" data-k="${gi}-${i}" tabindex="0"><span>${esc(r[0])}</span><div class="track gp-t"><div class="fill" style="width:${r[1]/mx*100}%;background:${r[3]||(d.gc?d.gc[gi]:(gi?'var(--sun)':'var(--mut)'))}"></div>${d.ref?`<i class="gp-ref" style="left:${rp}%"></i>`:""}</div><span class="val">${esc((d.pre||'')+num(r[1],d.dec||0)+(d.suf??' meses'))}</span></div>`).join('')+'</div>').join('');
+  if(d.ref)h+=`<div class="gp-k"><i></i>${esc(d.refl)}</div>`;
+  const f=document.createElement('div');f.className='fq';f.innerHTML=h+'<div class="tip"></div>';el.append(f);
+  const tip=f.querySelector('.tip');
+  const show=e=>{const row=e.target.closest('.gp-r');if(!row){tip.style.opacity=0;return}const [a,b]=row.dataset.k.split('-').map(Number),r=d.g[a][1][b],B=row.getBoundingClientRect(),R=f.getBoundingClientRect();
+    showTip(f,tip,B.left-R.left+B.width/2,B.top-R.top,'<b>'+esc(r[0])+'</b>'+esc((d.pre||'')+num(r[1],d.suf?(d.dec||0):1)+(d.suf??' meses')+' · '+r[2]))};
+  f.addEventListener('pointerover',show);f.addEventListener('focusin',show);f.addEventListener('click',show);
+  f.addEventListener('pointerleave',()=>tip.style.opacity=0);
+}
+
+/* temporadas por serie: selector + columnas */
+function seas(el,d){
+  const bar=document.createElement('div');bar.className='tog ssel';bar.setAttribute('role','group');bar.setAttribute('aria-label','Elegir serie');
+  bar.innerHTML=d.s.map((o,i)=>`<button type="button" class="${i?'':'on'}" data-i="${i}" aria-pressed="${!i}"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:${o.c}"></i>${esc(o.n)}</button>`).join('');
+  const box=document.createElement('div');box.className='ss-w';el.append(bar,box);
+  const draw=i=>{const o=d.s[i];let h=(o.m?'<p class="ss-m"><b>'+esc(o.pl)+'</b> · '+esc(o.m)+'</p>':'')+'<div class="ss">';
+    o.t.forEach((t,j)=>{if(j){const ch=(t[2]/o.t[j-1][2]-1)*100;h+=`<div class="ss-x"><b class="${ch>=0?'up':'down'}">${esc((ch>=0?'+':'−')+num(Math.abs(ch),0)+'%')}</b><small>${esc('espera: '+o.w[j-1])}</small></div>`}
+      h+=`<div class="ss-c"><span class="ss-v">${esc(num(t[2],o.dec??1)+(o.u??' M'))}</span><div class="ss-b" style="height:${t[2]/(o.mx||d.mx)*100}%;background:${o.c}"></div><span class="ss-l"><b>${esc(t[0])}</b>${esc(t[1])}</span></div>`});
+    h+='</div><p class="ss-n">'+esc(o.x)+'</p>';box.innerHTML=h};
+  bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;bar.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});draw(+b.dataset.i)};
+  draw(0);
+}
+
+/* evolución de la espera: una fila por serie, una barrita por cada salto de temporada */
+function racha(el,d){
+  const mx=d.mx,rp=d.ref/mx*100;
+  let h='<div class="pst gp-st">'+d.st.map((x,i)=>`<div class="pst-i${i===d.st.length-1?' on':''}"><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')+'</div><p class="gp-cap">Promedio de la industria según Ampere Analysis. Abajo, cada barrita es la espera entre una temporada y la siguiente.</p>';
+  h+=d.g.map((g,gi)=>`<div class="rc-g"><h3>${esc(g[0])}</h3>`+g[1].map((r,ri)=>`<div class="rc-r"><div class="rc-n"><b>${esc(r[0])}</b><small>${esc(r[1])}</small></div><div class="rc-s" style="--rp:${rp}%">${r[2].map((v,i)=>`<i class="rc-b${v>=d.hi?' hi':''}" data-k="${gi}-${ri}-${i}" tabindex="0" style="height:${v/mx*100}%;background:${gi?'var(--sun)':'var(--mut)'}"></i>`).join('')}</div><div class="rc-v"><b>${esc(num(r[2][r[2].length-1],0))}</b><small>meses, la última</small></div></div>`).join('')+'</div>').join('');
+  h+=`<div class="gp-k"><i></i>${esc(d.refl)}</div>`;
+  const f=document.createElement('div');f.className='fq';f.innerHTML=h+'<div class="tip"></div>';el.append(f);
+  const tip=f.querySelector('.tip');
+  const show=e=>{const b=e.target.closest('.rc-b');if(!b){tip.style.opacity=0;return}const [a,c,i]=b.dataset.k.split('-').map(Number),r=d.g[a][1][c],B=b.getBoundingClientRect(),R=f.getBoundingClientRect();
+    showTip(f,tip,B.left-R.left+B.width/2,B.top-R.top,'<b>'+esc(r[0]+' · T'+(i+1)+' → T'+(i+2))+'</b>'+esc(num(r[2][i],1)+' meses · '+r[3][i]+' → '+r[3][i+1]))};
+  f.addEventListener('pointerover',show);f.addEventListener('focusin',show);f.addEventListener('click',show);
+  f.addEventListener('pointerleave',()=>tip.style.opacity=0);
+}
+
+/* costo por episodio a lo largo del tiempo */
+function stair(el,d){
+  legend(el,d.s.map(o=>[o.n,o.c]).concat([[d.pl,'var(--acc)']]));
+  const{f,s,tip}=figure(el,430);
+  const all=d.s.flatMap(o=>o.p.map(p=>({...p_(p),n:o.n,c:o.c}))).concat(d.pts.map(p=>({...p_(p),c:'var(--acc)',solo:1})));
+  function p_(p){return{x:p[0],y:p[1],l:p[2],t:p[3]}}
+  const draw=()=>{const W=f.clientWidth,H=f.clientHeight;if(!W)return;const sm=W<560,m={l:sm?40:52,r:sm?14:24,t:20,b:34};
+    const X=v=>m.l+(W-m.l-m.r)*(v-d.x0)/(d.x1-d.x0),Y=v=>m.t+(H-m.t-m.b)*(1-v/d.ymax);let g='';
+    for(let v=0;v<=d.ymax;v+=10)g+=`<line class="grid-l" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+    for(let y=d.x0;y<=d.x1;y+=sm?4:2)g+=`<text x="${X(y)}" y="${H-10}" text-anchor="middle">${sm?"'"+String(y).slice(2):y}</text>`;
+    g+=`<text x="${m.l+4}" y="${m.t-6}">US$ M por episodio</text>`;
+    d.s.forEach(o=>{o.p.forEach((q,i)=>{if(!i)return;const a=o.p[i-1];g+=`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(q[0])}" y2="${Y(q[1])}" stroke="${o.c}" stroke-width="3" stroke-linecap="round"${q[4]?' stroke-dasharray="6 6"':''}/>`});
+      o.p.forEach(q=>{g+=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="5.5" fill="${o.c}" stroke="var(--surf)" stroke-width="2"/>`;if(q[2])g+=`<text class="nm" x="${X(q[0])}" y="${Y(q[1])+(o.below?22:-12)}" text-anchor="middle">${esc(q[2])}</text>`})});
+    d.pts.forEach(q=>{const x=X(q[0]),y=Y(q[1]),an=q[5]||'start';g+=`<circle cx="${x}" cy="${y}" r="7" fill="var(--acc)" stroke="var(--surf)" stroke-width="2"/>`;if(!sm||q[1]>40)g+=`<text class="nm" x="${x+(an==='end'?-12:an==='middle'?0:12)}" y="${y+(q[4]||0)+4}" text-anchor="${an}">${esc(q[2])}</text>`});
+    s.innerHTML=g;
+    s.onpointermove=e=>{const r=s.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=1600;all.forEach(p=>{const dd=(X(p.x)-x)**2+(Y(p.y)-y)**2;if(dd<bd){bd=dd;b=p}});
+      if(b)showTip(f,tip,X(b.x),Y(b.y),'<b>'+esc(b.solo?b.l:b.n+' · '+b.l)+'</b>'+esc('US$ '+num(b.y,1)+' M por episodio · '+b.t));else tip.style.opacity=0};
+    s.onpointerleave=()=>tip.style.opacity=0;
+  };watch(f,draw);
+  if(d.st)el.insertAdjacentHTML('beforeend','<div class="pst" style="margin-top:4px">'+d.st.map(x=>`<div class="pst-i"><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')+'</div>');
+}
+
+
+/* de cada 100 personas: pictograma */
+function dots(el,d){
+  el.insertAdjacentHTML('beforeend','<div class="dt">'+d.r.map(r=>`<div class="dt-r"><div class="dt-h"><b>${esc(r[0])}</b><span style="color:${r[2]}">${esc(r[1]+' de 100')}</span></div><div class="dt-g" role="img" aria-label="${esc(r[0]+': '+r[1]+' de cada 100 terminan la temporada')}">${Array.from({length:100},(_,i)=>`<i style="background:${i<r[1]?r[2]:'var(--line)'}"></i>`).join('')}</div></div>`).join('')+'<p class="dt-k"><i style="background:var(--ink)"></i>terminan la temporada &nbsp; <i style="background:var(--line)"></i>la abandonan</p></div>');
+  if(d.st)el.insertAdjacentHTML('beforeend','<div class="pst">'+d.st.map(x=>`<div class="pst-i"><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')+'</div>');
+}
+
+/* ===== render de pestaña ===== */
+function card(sec){
+  return `<article class="card${sec.full?' full':''}${sec.feat?' feat':''}${sec.t==='concl'?' concl':''}" id="${esc(sec.id)}" data-section="${esc(sec.id)}"><h2>${esc(sec.q)}</h2><div class="meta">${sec.p?'<span class="chip per">'+esc(sec.p)+'</span>':''}${sec.src?'':'<span class="chip ex">Dato de ejemplo</span>'}</div><div class="body"></div>${sec.note?'<p class="fn">'+esc(sec.note)+'</p>':''}${sec.take?'<p class="take">'+esc(sec.take)+'</p>':''}</article>`;
+}
+function render(key){
+  obs.splice(0).forEach(o=>o.disconnect());
+  const T=DATA[key],main=T.secs.filter(s=>!s.deep&&!s.fin),fin=T.secs.filter(s=>s.fin),deep=T.secs.filter(s=>s.deep);
+  const ex=T.secs.some(s=>!s.src);
+  document.getElementById('app').innerHTML=`
+  <section class="hero band"><div class="wrap"><div class="marq"><div class="marq-in">
+    <div class="hgrid"><div><h1>${esc(T.head)}</h1><p class="dek">${esc(T.dek)}</p>
+      ${T.know.length?'<ul class="know">'+T.know.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul>':''}${ex?'<p class="note">Borrador: los números marcados como ejemplo se reemplazan por datos reales.</p>':''}</div>
+      </div>
+    <div class="stubs">${T.kpis.map((p,i)=>`<div class="stub"><div class="l"><span>${esc(p.l)}</span><button class="q" aria-expanded="false" aria-controls="h${key}${i}" aria-label="Qué significa">?</button></div><div class="v">${esc(p.v)}${p.u?'<small> '+esc(p.u)+'</small>':''}</div><div class="d ${p.s>0?'up':p.s<0?'down':'neu'}">${esc(p.d)}</div>${p.ex?'<span class="chip ex">Dato de ejemplo</span>':''}<div class="h" id="h${key}${i}" hidden>${esc(p.h)}</div></div>`).join('')}</div>${T.asof?'<p class="asof">'+esc(T.asof)+'</p>':''}
+  </div></div></div></section><div class="strip" aria-hidden="true"></div>
+  <section class="sec band" role="tabpanel" id="panel-${key}" aria-labelledby="t-${key}" tabindex="0"><div class="wrap">
+    <div class="grid">${main.map(card).join('')}</div>${fin.length?'<div class="grid fin">'+fin.map(card).join('')+'</div>':''}
+    ${deep.length?'<div class="deep"><div><h2>Versión extendida</h2><p>Los análisis más técnicos, para quien mira hasta los créditos.</p></div></div><div class="grid">'+deep.map(card).join('')+'</div>':''}
+    <details class="method"><summary>Fuentes y metodología</summary>${T.ds?'<table class="dst"><thead><tr><th>Gráfico</th><th>Fuente</th><th>Período</th><th>Tipo de dato</th></tr></thead><tbody>'+T.secs.filter(x=>T.ds[x.id]).map(x=>'<tr><td>'+esc(x.q)+'</td><td>'+esc(x.src)+'</td><td>'+esc(T.ds[x.id][0])+'</td><td>'+esc(T.ds[x.id][1])+(x.mn?'<small class="dmn">'+esc(x.mn)+'</small>':'')+'</td></tr>').join('')+'</tbody></table>':'<ul class="srcl">'+T.secs.filter(x=>x.src&&x.t!=='concl').map(x=>'<li><b>'+esc(x.q)+'</b> '+esc(x.src)+'</li>').join('')+'</ul>'}
+      ${(T.method||['Cada gráfico indica su período y su fuente. Los que dicen “Dato de ejemplo” todavía no tienen datos reales.']).map(p=>'<p>'+esc(p)+'</p>').join('')}</details>
+  </div></section>`;
+  T.secs.forEach(sec=>{const b=document.querySelector('#'+CSS.escape(sec.id)+' .body');R[sec.t](b,sec.d)});
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!red){document.querySelectorAll('.stub .v').forEach(v=>{const tn=v.firstChild;if(!tn||tn.nodeType!==3)return;const tx=tn.textContent,m=tx.match(/\d[\d.]*(?:,\d+)?/);if(!m)return;
+      const dec=(m[0].split(',')[1]||'').length,val=parseFloat(m[0].replace(/\./g,'').replace(',','.')),t0=performance.now();
+      const f=t=>{const p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,3);tn.textContent=p<1?tx.replace(m[0],num(val*e,dec)):tx;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+    if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+      document.querySelectorAll('.sec .card').forEach(c=>{c.classList.add('rv');io.observe(c)});obs.push(io)}}
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===key));
+}
+
+document.getElementById('app').addEventListener('click',e=>{const q=e.target.closest('.q');if(!q)return;const h=document.getElementById(q.getAttribute('aria-controls'));h.hidden=!h.hidden;q.setAttribute('aria-expanded',!h.hidden)});
+document.querySelectorAll('.tab').forEach((t,i,a)=>{t.addEventListener('click',()=>{location.hash=t.dataset.k});t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=a[(i+(e.key==='ArrowRight'?1:a.length-1))%a.length];n.focus();location.hash=n.dataset.k}})});
+const go=()=>{const k=location.hash.slice(1);render(DATA[k]?k:'series');window.scrollTo(0,0)};
+window.addEventListener('hashchange',go);
+go();
+}
+</script>
+<style>
+/* Pulido editorial: jerarquía de informe, sin cambiar la identidad de pantalla */
+:root{--mut:#b8bed8;--line:#333957}
+.bar{background:rgba(6,7,14,.96);backdrop-filter:blur(12px)}
+.tab{transition:background .18s,border-color .18s,color .18s,transform .18s}
+.tab:hover{border-color:var(--acc);transform:translateY(-1px)}
+.sec.band{padding-top:clamp(30px,4vw,54px);padding-bottom:clamp(48px,6vw,76px)}
+.grid{gap:22px;align-items:stretch}
+.card{position:relative;overflow:hidden;padding:clamp(18px,2.1vw,26px);border-radius:12px;background:linear-gradient(145deg,rgba(255,255,255,.02),transparent 44%),var(--surf);box-shadow:0 10px 28px rgba(0,0,0,.16)}
+.card:not(.concl)::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,rgba(164,139,255,.72),transparent 58%);opacity:.55}
+.card.full{padding-inline:clamp(20px,3vw,36px)}
+.card.feat{box-shadow:0 14px 40px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.06)}
+.card h2{max-width:32ch;font-size:clamp(25px,2.5vw,32px);line-height:1.08}
+.card.full h2{max-width:40ch}
+.meta{margin:12px 0 14px}
+.chip.per{font-size:13px;line-height:1.45;border-left:2px solid var(--acc);border-radius:4px 999px 999px 4px;background:rgba(164,139,255,.09)}
+.fn{font-size:13px;line-height:1.55;color:#c8cce4;border-left:2px solid var(--sun);padding-left:10px}
+.take{font-size:15px;line-height:1.6;border-top:1px solid rgba(164,139,255,.25);padding:13px 0 0 14px;position:relative;color:#e5e7f8}
+.take::before{content:'';position:absolute;left:0;top:14px;bottom:2px;width:2px;border-radius:2px;background:var(--acc);opacity:.9}
+.fig{margin:8px 0 16px;min-height:310px}
+.card.full .fig{min-height:clamp(340px,34vw,440px)}
+.legend{font-size:13px;color:#e4e6f8;gap:8px 18px;margin:8px 0 10px}
+.legend i{width:12px;height:12px;border-radius:3px;flex:none}
+.fig text{font-size:12px;fill:#b8bed8}
+.fig text.big{font-size:14px;fill:#fff}
+.fig .grid-l{opacity:.8}
+.tip{max-width:min(360px,88%);line-height:1.5;border:1px solid rgba(18,20,42,.12);box-shadow:0 10px 26px rgba(0,0,0,.48)}
+.tog{flex-wrap:wrap;border-radius:12px}
+.tog button{min-height:40px}
+.tog button:hover{background:rgba(164,139,255,.14);color:#fff}
+.tog button.on:hover{background:var(--sun);color:var(--tink)}
+.pst-i{background:linear-gradient(150deg,rgba(255,255,255,.025),transparent 75%),var(--bg)}
+.pst-i p{line-height:1.5}
+.stub{box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.ptbl.heatmap td.heat{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);background:linear-gradient(90deg,color-mix(in srgb,var(--red) var(--heat),transparent),transparent);border-radius:5px}
+.ptbl.heatmap td:first-child{min-width:130px}
+.cmp-r:focus-visible,.row:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}.card,.card.full{padding:20px 18px}.card.full .fig{min-height:340px}.sec.band{padding-inline:14px}}
+@media(max-width:520px){body{font-size:15px}.bar .wrap{gap:8px 12px}.brand{font-size:17px}.tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}.tab{padding:8px 10px;font-size:14px}.fig,.card.full .fig{min-height:300px}.card h2{font-size:25px}.legend{gap:7px 12px;font-size:12px}.take{font-size:14px}.ptbl.heatmap td.heat{min-width:54px}}
+@media(prefers-reduced-motion:reduce){.tab,.fill,.tog button{transition:none!important}}
+</style><style>
+.gp-st:has(> .pst-i:only-child){grid-template-columns:minmax(0,420px);margin-bottom:16px}.gp-st:has(> .pst-i:only-child) .pst-i b{font-size:24px}
+.dt{display:grid;gap:16px;margin:6px 0 16px}
+.dt-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.dt-h b{font-size:16px}.dt-h span{font:850 26px Archivo,sans-serif;font-stretch:80%}
+.dt-g{display:grid;grid-template-columns:repeat(25,1fr);gap:4px;max-width:460px}
+.dt-g i{aspect-ratio:1;border-radius:50%;display:block}
+.dt-k{font-size:13px;color:var(--mut);margin:0;display:flex;align-items:center;gap:6px}.dt-k i{width:10px;height:10px;border-radius:50%;display:inline-block}
+</style>
+</body>
+</html>
